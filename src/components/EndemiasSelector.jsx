@@ -26,21 +26,21 @@ export default function EndemiaSelector({ options, value, onChange }) {
       {/* Botão Principal do Dropdown */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-4 py-2.5 bg-white border border-slate-200 rounded-xl shadow-sm hover:border-[#054060]/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#054060]/20 cursor-pointer"
+        className="w-full flex items-center justify-between h-11 px-4 bg-white border border-slate-200 rounded-xl hover:border-slate-300 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500/25 cursor-pointer"
       >
-        <span className="font-bold text-[#054060] truncate">
+        <span className="text-sm font-semibold text-slate-900 truncate">
           {value?.nome || "Selecione uma Endemia"}
         </span>
         {isOpen ? (
-          <ChevronUp className="size-5 text-slate-400" />
+          <ChevronUp className="size-4 text-slate-400" />
         ) : (
-          <ChevronDown className="size-5 text-slate-400" />
+          <ChevronDown className="size-4 text-slate-400" />
         )}
       </button>
 
       {/* Lista Suspensa (Dropdown Menu) */}
       {isOpen && (
-        <div className="absolute top-full left-0 w-full mt-2 bg-white border border-slate-100 rounded-xl shadow-lg overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 max-h-60 overflow-y-auto">
+        <div className="absolute top-full left-0 w-full mt-2 bg-white border border-slate-200 rounded-xl shadow-xl z-50 animate-in fade-in slide-in-from-top-2 duration-200 max-h-80 overflow-y-auto">
           <ul className="py-1">
             {options.map((option) => {
               const isActive = value?.id === option.id;
@@ -50,17 +50,17 @@ export default function EndemiaSelector({ options, value, onChange }) {
                   <button
                     onClick={() => handleSelect(option)}
                     className={`
-                      w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer
+                      w-full flex items-center justify-between px-4 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer
                       ${
                         isActive
-                          ? "bg-[#054060]/5 text-[#054060] font-bold"
+                          ? "bg-brand-50 text-brand-800 font-semibold"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }
                     `}
                   >
                     <span className="truncate">{option.nome}</span>
                     {isActive && (
-                      <Check className="size-4 text-[#054060] shrink-0 ml-2" />
+                      <Check className="size-4 text-brand-800 shrink-0 ml-2" />
                     )}
                   </button>
                 </li>

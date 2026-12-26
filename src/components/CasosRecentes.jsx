@@ -39,22 +39,22 @@ const getBadgeStyle = (corClassificacao) => {
 
 export default function CasosRecentes({ casos = [], onSelectPaciente }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] transition-shadow duration-300 p-5 md:p-6 flex flex-col w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col w-full overflow-hidden">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h3 className="text-base font-bold text-slate-800 tracking-tight">
+          <h3 className="text-base font-bold text-slate-900">
             Casos Recentes
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-slate-500 mt-0.5">
             Últimos registros inseridos
           </p>
         </div>
-        <div className="p-2 bg-slate-50 rounded-xl">
-          <Clock className="size-4 text-slate-500" aria-hidden="true" />
+        <div className="pt-1">
+          <Clock className="size-4 text-slate-400" aria-hidden="true" />
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-2 overflow-y-auto pr-1">
+      <div className="flex-1 flex flex-col overflow-y-auto -mx-2">
         {casos.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full py-8 text-center">
             <div className="size-12 rounded-2xl bg-slate-50 flex items-center justify-center mb-3">
@@ -84,19 +84,20 @@ export default function CasosRecentes({ casos = [], onSelectPaciente }) {
                 type="button"
                 onClick={() => onSelectPaciente?.(caso.dadosOriginais)}
                 aria-label={`Ver detalhes do caso de ${caso.name}. Classificação: ${style.label}. Doença: ${caso.condition}. Unidade: ${caso.ubs}. Registrado ${tempo}.`}
-                className="group flex items-center justify-between p-3 rounded-xl bg-slate-50/60 hover:bg-white text-left transition-all duration-200 border border-transparent hover:border-slate-200 hover:shadow-sm cursor-pointer"
+                className="group flex items-center justify-between px-2 py-2.5 rounded-lg hover:bg-slate-100 text-left transition-colors duration-150 cursor-pointer"
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <div
-                    className={`w-1.5 h-11 rounded-full shrink-0 ${caso.corClassificacao} shadow-sm`}
+                  <span
+                    className={`size-2 rounded-full shrink-0 ${caso.corClassificacao}`}
+                    aria-hidden="true"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 min-w-0">
-                      <p className="text-sm font-bold text-slate-800 truncate">
+                      <p className="text-sm font-semibold text-slate-900 truncate">
                         {caso.name}
                       </p>
                       <span
-                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${style.badge} shrink-0`}
+                        className={`text-[11px] font-medium px-1.5 py-px rounded-md border ${style.badge} shrink-0`}
                       >
                         {style.label}
                       </span>
@@ -105,13 +106,13 @@ export default function CasosRecentes({ casos = [], onSelectPaciente }) {
                       {caso.condition}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <p className="text-[11px] text-slate-400 truncate font-medium">
+                      <p className="text-xs text-slate-500 truncate">
                         {caso.ubs}
                       </p>
                       {tempo && (
                         <>
-                          <span className="text-[10px] text-slate-300">•</span>
-                          <span className="text-[10px] text-slate-400 font-medium shrink-0">
+                          <span className="text-[11px] text-slate-300">•</span>
+                          <span className="text-xs text-slate-500 shrink-0">
                             {tempo}
                           </span>
                         </>
@@ -120,7 +121,7 @@ export default function CasosRecentes({ casos = [], onSelectPaciente }) {
                   </div>
                 </div>
                 <ArrowRight
-                  className="size-4 text-slate-300 group-hover:text-[#4180ab] group-hover:translate-x-1 transition-all duration-200 shrink-0 ml-2"
+                  className="size-4 text-slate-300 group-hover:text-brand-500 transition-colors duration-200 shrink-0 ml-2"
                   aria-hidden="true"
                 />
               </button>

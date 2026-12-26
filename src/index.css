@@ -1,155 +1,143 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
-.poppins-thin {
-  font-family: "Poppins", sans-serif;
-  font-weight: 100;
-  font-style: normal;
+/* Os cards de KPI montam a cor do ícone em tempo de execução
+   (color.replace("bg-", "text-")), então o Tailwind não enxerga essas classes. */
+@source inline("text-{amber,blue,cyan,emerald,fuchsia,indigo,orange,pink,purple,red,rose,teal,violet}-{400,500,600,900}");
+
+/* ==========================================================================
+   Tokens visuais do SIGEP
+   As escalas abaixo sobrescrevem as do Tailwind, então qualquer classe
+   slate-*, shadow-* ou rounded-* do projeto já segue esta identidade.
+   ========================================================================== */
+@theme {
+  --font-sans:
+    "Red Hat Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Red Hat Display", "Red Hat Text", ui-sans-serif, sans-serif;
+
+  /* Azul-petróleo da marca (o 800 é o #054060 original) */
+  --color-brand-50: #eef6fa;
+  --color-brand-100: #d8eaf3;
+  --color-brand-200: #b3d5e6;
+  --color-brand-300: #7fb8d3;
+  --color-brand-400: #4596bb;
+  --color-brand-500: #1f769f;
+  --color-brand-600: #136288;
+  --color-brand-700: #0a5073;
+  --color-brand-800: #054060;
+  --color-brand-900: #06314a;
+  --color-brand-950: #052438;
+
+  /* Neutros puxados para o petróleo, com contraste maior nos tons médios */
+  --color-slate-50: #f5f8fa;
+  --color-slate-100: #eaf0f3;
+  --color-slate-200: #d9e2e8;
+  --color-slate-300: #b8c6cf;
+  --color-slate-400: #687c89;
+  --color-slate-500: #526673;
+  --color-slate-600: #405361;
+  --color-slate-700: #2d404d;
+  --color-slate-800: #1a2d3a;
+  --color-slate-900: #0e1f2b;
+  --color-slate-950: #08151e;
+
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+
+  --shadow-2xs: 0 1px 1px rgb(5 36 56 / 0.04);
+  --shadow-xs: 0 1px 2px rgb(5 36 56 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(5 36 56 / 0.06);
+  --shadow-md: 0 2px 6px -1px rgb(5 36 56 / 0.1);
+  --shadow-lg: 0 6px 18px -6px rgb(5 36 56 / 0.18);
+  --shadow-xl: 0 12px 28px -10px rgb(5 36 56 / 0.24);
+  --shadow-2xl: 0 20px 44px -14px rgb(5 36 56 / 0.32);
+
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
+  /* Tokens semânticos usados pelos componentes shadcn (mapa e botões) */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-slate-800);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-slate-800);
+  --color-primary: var(--color-brand-800);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-slate-100);
+  --color-secondary-foreground: var(--color-slate-800);
+  --color-muted: var(--color-slate-100);
+  --color-muted-foreground: var(--color-slate-500);
+  --color-accent: var(--color-slate-100);
+  --color-accent-foreground: var(--color-slate-800);
+  --color-destructive: #be123c;
+  --color-border: var(--color-slate-200);
+  --color-input: var(--color-slate-200);
+  --color-ring: var(--color-brand-500);
 }
 
-.poppins-extralight {
-  font-family: "Poppins", sans-serif;
-  font-weight: 200;
-  font-style: normal;
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--color-slate-800);
+    background-color: var(--color-slate-50);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Foco visível igual em todo o sistema para quem navega pelo teclado */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
 }
 
-.poppins-light {
-  font-family: "Poppins", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.poppins-regular {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.poppins-medium {
-  font-family: "Poppins", sans-serif;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.poppins-semibold {
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-style: normal;
-}
-
-.poppins-bold {
-  font-family: "Poppins", sans-serif;
+/* Números grandes dos indicadores */
+@utility figure-number {
+  font-family: var(--font-display);
   font-weight: 700;
-  font-style: normal;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.poppins-extrabold {
-  font-family: "Poppins", sans-serif;
-  font-weight: 800;
-  font-style: normal;
-}
-
-.poppins-black {
-  font-family: "Poppins", sans-serif;
-  font-weight: 900;
-  font-style: normal;
-}
-
-.poppins-thin-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 100;
-  font-style: italic;
-}
-
-.poppins-extralight-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 200;
-  font-style: italic;
-}
-
-.poppins-light-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 300;
-  font-style: italic;
-}
-
-.poppins-regular-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.poppins-medium-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 500;
-  font-style: italic;
-}
-
-.poppins-semibold-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-style: italic;
-}
-
-.poppins-bold-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 700;
-  font-style: italic;
-}
-
-.poppins-extrabold-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-}
-
-.poppins-black-italic {
-  font-family: "Poppins", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100dvh;
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  font-weight: 400;
-  color: var(--fg);
-  background-color: var(--app);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 8px;
-  border: 2px solid #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2eb1e6;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #70c1e0 #cbd5e1;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

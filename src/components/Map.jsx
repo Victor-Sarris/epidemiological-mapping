@@ -649,7 +649,7 @@ function MarkerLabel({ children, className, position = "top" }) {
     <div
       className={cn(
         "absolute left-1/2 -translate-x-1/2 whitespace-nowrap",
-        "text-foreground text-[10px] font-medium",
+        "text-foreground text-[11px] font-medium",
         positionClasses[position],
         className,
       )}

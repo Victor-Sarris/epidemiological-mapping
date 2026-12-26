@@ -130,16 +130,16 @@ export default function CalendarioEpidemiologico({
 
   if (totalCasos === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 md:p-6">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
         <div className="flex items-start gap-3 mb-4">
           <div
-            className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]"
+            className="pt-1 text-slate-400"
             aria-hidden="true"
           >
             <CalendarDays className="size-4" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-800">
+            <h3 className="text-base font-bold text-slate-900">
               Calendário Epidemiológico {endemiaNome ? `— ${endemiaNome}` : ""}
             </h3>
             <p className="text-xs text-slate-500">Período selecionado</p>
@@ -169,17 +169,17 @@ export default function CalendarioEpidemiologico({
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 md:p-6 w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 w-full overflow-hidden">
       <div className="flex items-start justify-between gap-3 mb-5">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]">
+          <div className="pt-1 text-slate-400">
             <CalendarDays className="size-4" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-800">
+            <h3 className="text-base font-bold text-slate-900">
               Calendário Epidemiológico {endemiaNome ? `— ${endemiaNome}` : ""}
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-[13px] text-slate-500 mt-0.5">
               {totalCasos} casos em {diasComCasos} dias · Período filtrado
             </p>
           </div>

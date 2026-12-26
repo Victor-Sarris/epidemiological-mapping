@@ -60,9 +60,9 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
   );
 
   return (
-    <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-500">
+    <div className="space-y-4 md:space-y-5 animate-in fade-in duration-500">
       {/* Linha 1: KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
         <KpiCard
           title="Total de Ocorrências"
           value={totalCasos}
@@ -98,8 +98,8 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
       </div>
 
       {/* Linha 2: Gráfico de Curva Anual */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 w-full h-80 flex flex-col">
-        <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 w-full h-80 flex flex-col">
+        <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
           <FlaskConical className="size-5 text-purple-600" /> Evolução Anual de
           Intoxicações
         </h3>
@@ -116,21 +116,17 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
                   <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid
-                strokeDasharray="3 3"
-                vertical={false}
-                stroke="#f1f5f9"
-              />
+              <CartesianGrid vertical={false} stroke="#e5ecf0" />
               <XAxis
                 dataKey="ano"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#64748b", fontSize: 12 }}
+                tick={{ fill: "#526673", fontSize: 12 }}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#64748b", fontSize: 12 }}
+                tick={{ fill: "#526673", fontSize: 12 }}
               />
               <Tooltip
                 cursor={{
@@ -139,16 +135,17 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
                   strokeDasharray: "3 3",
                 }}
                 contentStyle={{
-                  borderRadius: "12px",
-                  border: "none",
-                  boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                  borderRadius: 10,
+                    border: "1px solid #d9e2e8",
+                    boxShadow: "0 6px 18px -6px rgb(5 36 56 / 0.18)",
+                    fontSize: 13,
                 }}
               />
               <Area
                 type="monotone"
                 dataKey="casos"
                 stroke="#8b5cf6"
-                strokeWidth={3}
+                strokeWidth={2}
                 fillOpacity={1}
                 fill="url(#colorCasos)"
               />
@@ -158,13 +155,13 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
       </div>
 
       {/* Linha 3: Tabela Consolidada de Anos */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 w-full overflow-hidden">
-        <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 w-full overflow-hidden">
+        <h3 className="text-base font-bold text-slate-900 mb-4">
           Detalhamento por Ano
         </h3>
         <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
           <table className="w-full text-left text-sm text-slate-600 min-w-150">
-            <thead className="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-100">
+            <thead className="text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
               <tr>
                 <th className="px-4 py-3 font-semibold rounded-tl-lg whitespace-nowrap">
                   Ano de Notificação
@@ -181,7 +178,7 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
               {listaAnos.map((anoItem, idx) => (
                 <tr
                   key={idx}
-                  className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors"
+                  className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                 >
                   <td className="px-4 py-3 font-medium text-slate-800 flex items-center gap-2 whitespace-nowrap">
                     <div className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold bg-purple-100 text-purple-700">
@@ -190,12 +187,12 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
                     Consolidado {anoItem.ano}
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <span className="px-2 py-1 rounded-md text-[10px] sm:text-xs font-bold inline-block bg-slate-50 text-slate-600 border border-slate-200">
+                    <span className="px-2 py-1 rounded-md text-xs font-medium inline-block bg-slate-50 text-slate-600 border border-slate-200">
                       Registo Municipal Anual
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right whitespace-nowrap">
-                    <span className="font-bold text-slate-800 bg-slate-100 px-3 py-1 rounded-full">
+                    <span className="font-bold text-slate-900 tabular-nums">
                       {anoItem.casos}
                     </span>
                   </td>
@@ -221,25 +218,23 @@ export default function DashboardIntoxicacao({ pacientes = [] }) {
 
 function KpiCard({ title, value, icon: Icon, color, bgLight, subtitle }) {
   return (
-    <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3 sm:gap-4 transition-transform hover:-translate-y-1 duration-300">
-      <div
-        className={`shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center ${bgLight}`}
-      >
-        <Icon className={`size-6 sm:size-7 ${color.replace("bg-", "text-")}`} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs sm:text-sm font-semibold text-slate-500 truncate">
+    <div className="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-medium text-slate-600 leading-snug">
           {title}
         </p>
-        <h4 className="text-xl sm:text-2xl font-black text-slate-800 truncate">
-          {value}
-        </h4>
-        {subtitle && (
-          <p className="text-[10px] sm:text-xs font-medium text-slate-400 mt-0.5 truncate">
-            {subtitle}
-          </p>
-        )}
+        <div
+          className={`shrink-0 size-8 rounded-lg flex items-center justify-center ${bgLight}`}
+        >
+          <Icon className={`size-4 ${color.replace("bg-", "text-")}`} />
+        </div>
       </div>
+      <h4 className="figure-number text-3xl text-slate-900 mt-2 break-words">
+        {value}
+      </h4>
+      {subtitle && (
+        <p className="text-[13px] text-slate-500 mt-1 truncate">{subtitle}</p>
+      )}
     </div>
   );
 }

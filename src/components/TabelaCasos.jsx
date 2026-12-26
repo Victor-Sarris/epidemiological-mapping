@@ -72,16 +72,16 @@ export default function TabelaCasos({
       : "Os 10 registros mais recentes do município";
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] transition-shadow duration-300 p-5 md:p-6 flex flex-col w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col w-full overflow-hidden">
       <div className="mb-5 flex items-start gap-3">
-        <div className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]">
+        <div className="pt-1 text-slate-400">
           <Table2 className="size-4" strokeWidth={2.2} />
         </div>
         <div>
-          <h3 className="text-base font-bold text-slate-800 tracking-tight">
+          <h3 className="text-base font-bold text-slate-900">
             Últimos Casos
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">{subtitulo}</p>
+          <p className="text-[13px] text-slate-500 mt-0.5">{subtitulo}</p>
         </div>
       </div>
 
@@ -100,7 +100,7 @@ export default function TabelaCasos({
           </div>
         ) : (
           <table className="w-full text-left text-sm text-slate-600 min-w-150 border-separate border-spacing-0">
-            <thead className="text-[11px] text-slate-500 uppercase tracking-wider">
+            <thead className="text-xs text-slate-500">
               <tr>
                 <th className="sticky top-0 z-10 bg-slate-50 px-4 py-3 font-semibold text-left rounded-tl-lg border-b border-slate-100">
                   Data
@@ -133,34 +133,34 @@ export default function TabelaCasos({
                     key={p.id || idx}
                     onClick={clicavel ? () => onSelectPaciente(p) : undefined}
                     className={`group transition-colors ${
-                      idx % 2 === 0 ? "bg-white" : "bg-slate-50/40"
-                    } ${clicavel ? "cursor-pointer hover:bg-[#4180ab]/5" : ""}`}
+                      "hover:bg-slate-50"
+                    } ${clicavel ? "cursor-pointer hover:bg-brand-500/5" : ""}`}
                   >
-                    <td className="px-4 py-3 whitespace-nowrap text-slate-700 font-semibold tabular-nums border-b border-slate-50">
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-800 font-medium tabular-nums border-b border-slate-100">
                       {dataFmt}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-slate-500 font-mono text-xs border-b border-slate-50">
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-600 tabular-nums border-b border-slate-100">
                       #{p.numero_notificacao || p.nu_notific || "S/N"}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-slate-600 max-w-45 truncate border-b border-slate-50">
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-600 max-w-45 truncate border-b border-slate-100">
                       {extrairBairro(p.endereco)}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap border-b border-slate-50">
+                    <td className="px-4 py-3 whitespace-nowrap border-b border-slate-100">
                       <span
-                        className={`inline-flex items-center justify-center w-7 h-7 rounded-lg text-[10px] font-bold ${
+                        className={`inline-flex items-center justify-center size-7 rounded-lg text-xs font-medium ${
                           p.cs_sexo === "F"
-                            ? "bg-pink-50 text-pink-700 ring-1 ring-pink-100"
+                            ? "bg-orange-50 text-orange-700"
                             : p.cs_sexo === "M"
-                              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
-                              : "bg-slate-50 text-slate-500 ring-1 ring-slate-100"
+                              ? "bg-brand-50 text-brand-700"
+                              : "bg-slate-100 text-slate-500"
                         }`}
                       >
                         {p.cs_sexo || "?"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-right border-b border-slate-50">
+                    <td className="px-4 py-3 whitespace-nowrap text-right border-b border-slate-100">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold border ${status.bg}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border ${status.bg}`}
                       >
                         <StatusIcon className="w-3 h-3" />
                         {status.label}

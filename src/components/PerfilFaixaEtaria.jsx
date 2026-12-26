@@ -63,16 +63,16 @@ export default function PerfilFaixaEtaria({ pacientes = [] }) {
     .reduce((s, d) => s + d.casos, 0);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] transition-shadow duration-300 p-5 md:p-6 flex flex-col w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col w-full overflow-hidden">
       <div className="mb-5 flex items-start gap-3">
-        <div className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]">
+        <div className="pt-1 text-slate-400">
           <Users className="size-4" strokeWidth={2.2} />
         </div>
         <div>
-          <h3 className="text-base font-bold text-slate-800 tracking-tight">
+          <h3 className="text-base font-bold text-slate-900">
             Faixa Etária
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-slate-500 mt-0.5">
             {totalComIdade} com idade · {total - totalComIdade} sem info
           </p>
         </div>
@@ -97,21 +97,17 @@ export default function PerfilFaixaEtaria({ pacientes = [] }) {
               data={dados}
               margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
             >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                vertical={false}
-                stroke="#f1f5f9"
-              />
+              <CartesianGrid vertical={false} stroke="#e5ecf0" />
               <XAxis
                 dataKey="faixa"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 500 }}
+                tick={{ fill: "#526673", fontSize: 12 }}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 500 }}
+                tick={{ fill: "#526673", fontSize: 12 }}
                 allowDecimals={false}
               />
               <Tooltip

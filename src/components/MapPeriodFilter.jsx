@@ -50,17 +50,17 @@ export default function MapPeriodFilter({
     <div ref={dropdownRef} className={`relative ${className || ""}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border transition-all duration-300 cursor-pointer hover:bg-white hover:shadow-xl active:scale-95 ${
+        className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white rounded-xl shadow-lg border hover:border-slate-300 transition-colors duration-200 cursor-pointer ${
           isOpen
-            ? "ring-2 ring-[#4180ab]/30 border-[#4180ab]/40"
-            : "border-slate-200/60"
+            ? "ring-2 ring-brand-500/20 border-brand-500"
+            : "border-slate-200"
         }`}
       >
         <CalendarDays
           className={`size-4 shrink-0 transition-colors ${
             isOpen
-              ? "text-[#4180ab]"
-              : "text-slate-400 group-hover:text-[#4180ab]"
+              ? "text-brand-500"
+              : "text-slate-400 group-hover:text-brand-500"
           }`}
         />
         <span className="text-sm font-semibold text-slate-700 max-w-[110px] sm:max-w-none truncate">
@@ -74,9 +74,9 @@ export default function MapPeriodFilter({
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden z-50 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right">
-          <div className="px-4 py-3 border-b border-slate-100 bg-slate-50/50">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right">
+          <div className="px-4 py-3 border-b border-slate-200">
+            <p className="text-sm font-bold font-display text-slate-900">
               Filtrar por Período
             </p>
           </div>
@@ -90,17 +90,17 @@ export default function MapPeriodFilter({
                   onClick={() => handleSelect(opt.value)}
                   className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 group ${
                     isActive
-                      ? "bg-[#4180ab]/10 text-[#4180ab]"
-                      : "hover:bg-slate-50 text-slate-700"
+                      ? "bg-brand-50 text-brand-800"
+                      : "hover:bg-slate-100 text-slate-700"
                   }`}
                 >
                   <span
-                    className={`text-sm font-semibold truncate ${isActive ? "text-[#4180ab]" : "text-slate-700"}`}
+                    className={`text-sm font-medium truncate ${isActive ? "text-brand-800" : "text-slate-700"}`}
                   >
                     {opt.label}
                   </span>
                   {isActive && (
-                    <Check className="size-4 shrink-0 text-[#4180ab]" />
+                    <Check className="size-4 shrink-0 text-brand-500" />
                   )}
                 </button>
               );
@@ -111,30 +111,30 @@ export default function MapPeriodFilter({
           {filtroTipo === "personalizado" && (
             <div className="p-3 border-t border-slate-100 bg-slate-50/50 flex flex-col gap-2 animate-in slide-in-from-top-2">
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-bold text-slate-500 uppercase">
+                <label className="text-xs font-medium text-slate-600">
                   Data Início
                 </label>
                 <input
                   type="date"
                   value={dataInicio}
                   onChange={(e) => setDataInicio(e.target.value)}
-                  className="text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#4180ab]/50"
+                  className="text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500/50"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-bold text-slate-500 uppercase">
+                <label className="text-xs font-medium text-slate-600">
                   Data Fim
                 </label>
                 <input
                   type="date"
                   value={dataFim}
                   onChange={(e) => setDataFim(e.target.value)}
-                  className="text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#4180ab]/50"
+                  className="text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500/50"
                 />
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="mt-1 w-full bg-[#4180ab] hover:bg-[#054060] text-white text-xs font-bold py-2 rounded-lg transition-colors"
+                className="mt-1 w-full bg-brand-800 hover:bg-brand-700 text-white text-sm font-semibold py-2 rounded-lg transition-colors"
               >
                 Aplicar Filtro
               </button>

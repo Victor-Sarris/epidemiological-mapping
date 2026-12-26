@@ -5,31 +5,32 @@ export default function TermsModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-[#054060] text-white rounded-t-3xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 text-slate-900">
           <div className="flex items-center gap-3">
-            <ReceiptText className="size-6" />
-            <h2 className="text-xl font-bold text-white">Termos de Uso</h2>
+            <ReceiptText className="size-5 text-brand-600" />
+            <h2 className="text-lg font-bold">Termos de Uso</h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+            className="p-2 -mr-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            aria-label="Fechar"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {/* Conteúdo */}
-        <div className="p-6 overflow-y-auto flex-1 text-sm text-slate-600 space-y-4 custom-scrollbar">
+        <div className="p-6 overflow-y-auto flex-1 text-[15px] leading-relaxed text-slate-700 space-y-4 custom-scrollbar">
           <p>
             Bem-vindo ao <span className="font-bold">SIGEP</span>. Ao aceitar e
             utilizar a nossa plataforma, concorda com os seguintes termos e
             condições:
           </p>
 
-          <h3 className="font-bold text-slate-800 text-base">
+          <h3 className="font-bold text-slate-900 text-base pt-2">
             1. Aceitação dos Termos
           </h3>
           <p>
@@ -38,7 +39,7 @@ export default function TermsModal({ isOpen, onClose }) {
             termos, não deve utilizar a plataforma.
           </p>
 
-          <h3 className="font-bold text-slate-800 text-base">
+          <h3 className="font-bold text-slate-900 text-base pt-2">
             2. Uso Responsável
           </h3>
           <p>
@@ -49,7 +50,7 @@ export default function TermsModal({ isOpen, onClose }) {
             autorizados.
           </p>
 
-          <h3 className="font-bold text-slate-800 text-base">
+          <h3 className="font-bold text-slate-900 text-base pt-2">
             3. Propriedade Intelectual
           </h3>
           <p>
@@ -58,7 +59,7 @@ export default function TermsModal({ isOpen, onClose }) {
             direitos de autor.
           </p>
 
-          <h3 className="font-bold text-slate-800 text-base">
+          <h3 className="font-bold text-slate-900 text-base pt-2">
             4. Limitação de Responsabilidade
           </h3>
           <p>
@@ -67,7 +68,7 @@ export default function TermsModal({ isOpen, onClose }) {
             permanece inteiramente com os profissionais qualificados.
           </p>
 
-          <h3 className="font-bold text-slate-800 text-base">
+          <h3 className="font-bold text-slate-900 text-base pt-2">
             5. Alterações aos Termos
           </h3>
           <p>
@@ -78,10 +79,10 @@ export default function TermsModal({ isOpen, onClose }) {
         </div>
 
         {/* Rodapé */}
-        <div className="p-5 border-t border-slate-100 flex justify-end bg-slate-50/50 rounded-b-2xl">
+        <div className="px-6 py-4 border-t border-slate-200 flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-[#054060] text-white font-semibold rounded-xl hover:bg-[#085883] transition-colors cursor-pointer hover:cursor-pointer"
+            className="px-6 py-2.5 bg-brand-800 text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors cursor-pointer"
           >
             Compreendi e Aceito
           </button>

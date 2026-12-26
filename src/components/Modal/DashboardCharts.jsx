@@ -102,17 +102,14 @@ export function CurvaEpidemica({ pacientes }) {
   }, [pacientes]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 md:p-6 flex flex-col h-full overflow-hidden w-full">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col h-full overflow-hidden w-full">
       <div className="mb-4 md:mb-6 flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-lg font-bold text-slate-800">Curva Epidêmica</h3>
-          <p className="text-sm text-slate-500">
+          <h3 className="text-base font-bold text-slate-900">Curva Epidêmica</h3>
+          <p className="text-[13px] text-slate-500 mt-0.5">
             Casos notificados por Semana Epidemiológica
           </p>
         </div>
-        <span className="shrink-0 rounded-md border border-slate-100 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          SE
-        </span>
       </div>
 
       <div className="flex-1 w-full min-h-[250px]">
@@ -128,19 +125,15 @@ export function CurvaEpidemica({ pacientes }) {
           >
             <defs>
               <linearGradient id="grad-epi" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#e11d48" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#e11d48" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#1f769f" stopOpacity={0.2} />
+                <stop offset="100%" stopColor="#1f769f" stopOpacity={0} />
               </linearGradient>
             </defs>
 
-            <CartesianGrid
-              strokeDasharray="3 3"
-              vertical={false}
-              stroke="#e2e8f0"
-            />
+            <CartesianGrid vertical={false} stroke="#e5ecf0" />
             <XAxis
               dataKey={isMobile ? "xLabelShort" : "xLabel"}
-              tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+              tick={{ fontSize: isMobile ? 11 : 12, fill: "#526673" }}
               tickMargin={8}
               minTickGap={isMobile ? 20 : 24}
               axisLine={false}
@@ -148,28 +141,24 @@ export function CurvaEpidemica({ pacientes }) {
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+              tick={{ fontSize: isMobile ? 11 : 12, fill: "#526673" }}
               width={isMobile ? 30 : 40}
               axisLine={false}
               tickLine={false}
             />
 
             <Tooltip
-              cursor={{
-                stroke: "#e11d48",
-                strokeWidth: 1,
-                strokeDasharray: "4 4",
-              }}
+              cursor={{ stroke: "#b8c6cf", strokeWidth: 1 }}
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;
                 const d = payload[0].payload;
                 return (
-                  <div className="rounded-lg border border-slate-100 bg-white p-3 shadow-lg">
-                    <p className="text-xs font-bold text-slate-800">
+                  <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-lg">
+                    <p className="text-xs text-slate-500">
                       SE {String(d.se).padStart(2, "0")} / {d.year}
                     </p>
-                    <p className="mt-1 text-sm text-slate-600">
-                      <span className="font-bold text-rose-600">{d.casos}</span>{" "}
+                    <p className="text-sm text-slate-600">
+                      <span className="font-bold text-slate-900">{d.casos}</span>{" "}
                       {d.casos === 1 ? "caso" : "casos"}
                     </p>
                   </div>
@@ -181,15 +170,15 @@ export function CurvaEpidemica({ pacientes }) {
               type="monotone"
               dataKey="casos"
               name="Casos"
-              stroke="#e11d48"
-              strokeWidth={2.5}
+              stroke="#1f769f"
+              strokeWidth={2}
               fill="url(#grad-epi)"
               dot={false}
               activeDot={{
                 r: 5,
                 strokeWidth: 2,
                 fill: "#fff",
-                stroke: "#e11d48",
+                stroke: "#1f769f",
               }}
             />
           </AreaChart>
@@ -236,28 +225,26 @@ export function StatusDonut({ pacientes }) {
     ].filter((item) => item.value > 0); // Remove os que estão zerados
   }, [pacientes]);
 
+  const total = data.reduce((soma, item) => soma + item.value, 0);
+
   return (
-    // Ajustado padding e overflow para mobile
-    <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 md:p-6 flex flex-col h-full w-full overflow-hidden mb-15">
-      <div className="mb-2">
-        <h3 className="text-lg font-bold text-slate-800">Status dos Casos</h3>
-        <p className="text-sm text-slate-500">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col h-full w-full overflow-hidden">
+      <div className="mb-3">
+        <h3 className="text-base font-bold text-slate-900">Status dos Casos</h3>
+        <p className="text-[13px] text-slate-500 mt-0.5">
           Proporção da classificação final
         </p>
       </div>
-      {/* 2. Reduzimos a margem negativa no mobile para não cortar o gráfico */}
-      <div
-        className={`flex-1 min-h-[250px] md:min-h-62.5 relative ${isMobile ? "-mt-8" : "-mt-20"}`}
-      >
+
+      <div className="relative h-44 shrink-0">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               cx="50%"
               cy="50%"
-              // 3. Deixamos o círculo um pouco menor em telas pequenas
-              innerRadius={isMobile ? 50 : 60}
-              outerRadius={isMobile ? 70 : 80}
+              innerRadius={isMobile ? 56 : 60}
+              outerRadius={isMobile ? 76 : 82}
               paddingAngle={2}
               dataKey="value"
               stroke="none"
@@ -267,34 +254,46 @@ export function StatusDonut({ pacientes }) {
               ))}
             </Pie>
             <Tooltip
-              itemStyle={{ color: "#334155", fontWeight: "500" }}
+              wrapperStyle={{ zIndex: 10 }}
+              itemStyle={{ color: "#1a2d3a", fontWeight: 500 }}
               contentStyle={{
-                borderRadius: "8px",
-                border: "none",
-                boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                borderRadius: 10,
+                border: "1px solid #d9e2e8",
+                boxShadow: "0 6px 18px -6px rgb(5 36 56 / 0.18)",
+                fontSize: 13,
+                padding: "6px 12px",
               }}
             />
           </PieChart>
         </ResponsiveContainer>
-        <div
-          className={`flex flex-wrap justify-center gap-2 md:gap-3 ${isMobile ? "-mt-14" : "-mt-18.75"} pb-2`}
-        >
-          {data.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-600"
-            >
-              <span
-                className="size-3 rounded-full flex-shrink-0"
-                style={{ backgroundColor: item.color }}
-              ></span>
-              <span className="truncate">
-                {item.name} ({item.value})
-              </span>
-            </div>
-          ))}
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="figure-number text-2xl text-slate-900">
+            {total.toLocaleString("pt-BR")}
+          </span>
+          <span className="text-xs text-slate-500">
+            {total === 1 ? "caso" : "casos"}
+          </span>
         </div>
       </div>
+
+      <ul className="mt-auto pt-4 space-y-1.5">
+        {data.map((item) => (
+          <li key={item.name} className="flex items-center gap-2 text-[13px]">
+            <span
+              className="size-2.5 rounded-full shrink-0"
+              style={{ backgroundColor: item.color }}
+              aria-hidden="true"
+            />
+            <span className="text-slate-600 truncate flex-1">{item.name}</span>
+            <span className="font-semibold text-slate-900 tabular-nums">
+              {item.value}
+            </span>
+            <span className="w-10 text-right text-slate-500 tabular-nums">
+              {Math.round((item.value / total) * 100)}%
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -347,10 +346,10 @@ export function PerfilDemografico({ pacientes }) {
   }, [pacientes]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col h-full">
-      <div className="mb-6">
-        <h3 className="text-lg font-bold text-slate-800">Perfil Demográfico</h3>
-        <p className="text-sm text-slate-500">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col h-full">
+      <div className="mb-4">
+        <h3 className="text-base font-bold text-slate-900">Perfil Demográfico</h3>
+        <p className="text-[13px] text-slate-500 mt-0.5">
           Distribuição por faixa etária e sexo
         </p>
       </div>
@@ -360,40 +359,49 @@ export function PerfilDemografico({ pacientes }) {
             data={data}
             margin={{ top: 5, right: 0, left: -20, bottom: 5 }}
           >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              vertical={false}
-              stroke="#e2e8f0"
-            />
+            <CartesianGrid vertical={false} stroke="#e5ecf0" />
             <XAxis
               dataKey="faixa"
-              tick={{ fontSize: 11, fill: "#64748b" }}
-              tickMargin={10}
+              interval={0}
+              tick={{ fontSize: 11, fill: "#526673" }}
+              tickMargin={8}
+              axisLine={false}
+              tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fontSize: 11, fill: "#64748b" }}
+              tick={{ fontSize: 12, fill: "#526673" }}
+              axisLine={false}
+              tickLine={false}
             />
             <Tooltip
-              cursor={{ fill: "#f1f5f9" }}
+              cursor={{ fill: "#eaf0f3" }}
               contentStyle={{
-                borderRadius: "8px",
-                border: "none",
-                boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                borderRadius: 10,
+                border: "1px solid #d9e2e8",
+                boxShadow: "0 6px 18px -6px rgb(5 36 56 / 0.18)",
+                fontSize: 13,
               }}
             />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+            <Legend
+              iconType="circle"
+              iconSize={10}
+              wrapperStyle={{ fontSize: 13, paddingTop: 10 }}
+              formatter={(value) => (
+                <span className="text-slate-600">{value}</span>
+              )}
+            />
             <Bar
               dataKey="M"
               name="Masculino"
-              fill="#3b82f6"
+              fill="#1b7fc4"
               radius={[4, 4, 0, 0]}
               barSize={isMobile ? 8 : 12}
             />
             <Bar
               dataKey="F"
               name="Feminino"
-              fill="#ec4899"
+              fill="#e0703a"
               radius={[4, 4, 0, 0]}
               barSize={isMobile ? 8 : 12}
             />

@@ -5,33 +5,34 @@ export default function policalegal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
         {/* Cabeçalho do Modal */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-[#054060] text-white rounded-t-3xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 text-slate-900">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="size-6" />
-            <h2 className="text-xl font-bold tracking-wide">
+            <ShieldCheck className="size-5 text-brand-600" />
+            <h2 className="text-lg font-bold">
               Política de Privacidade
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="text-white/80 hover:text-white hover:bg-white/20 p-2 rounded-full transition-colors"
+            className="p-2 -mr-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            aria-label="Fechar"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {/* Conteúdo com Scroll */}
-        <div className="p-6 sm:p-8 overflow-y-auto flex-1 custom-scrollbar text-slate-600 leading-relaxed text-sm sm:text-base space-y-8">
+        <div className="p-6 sm:p-8 overflow-y-auto flex-1 custom-scrollbar text-slate-700 leading-relaxed text-[15px] space-y-7">
           <p className="text-slate-500 font-medium">
             Última atualização: {new Date().toLocaleDateString("pt-BR")}
           </p>
 
           <section>
-            <h3 className="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
-              <Database className="size-5 text-[#054060]" />
+            <h3 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <Database className="size-[18px] text-brand-600" />
               1. Coleta e Uso de Dados
             </h3>
             <p>
@@ -45,8 +46,8 @@ export default function policalegal({ isOpen, onClose }) {
           </section>
 
           <section>
-            <h3 className="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
-              <Lock className="size-5 text-[#054060]" />
+            <h3 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <Lock className="size-[18px] text-brand-600" />
               2. Proteção e Segurança
             </h3>
             <p>
@@ -59,8 +60,8 @@ export default function policalegal({ isOpen, onClose }) {
           </section>
 
           <section>
-            <h3 className="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
-              <UserCheck className="size-5 text-[#054060]" />
+            <h3 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <UserCheck className="size-[18px] text-brand-600" />
               3. Compartilhamento de Informações
             </h3>
             <p>
@@ -73,7 +74,7 @@ export default function policalegal({ isOpen, onClose }) {
           </section>
 
           <section>
-            <h3 className="text-lg font-bold text-slate-800 mb-2">
+            <h3 className="text-base font-bold text-slate-900 mb-2">
               4. Direitos e Conformidade
             </h3>
             <p>
@@ -86,7 +87,7 @@ export default function policalegal({ isOpen, onClose }) {
           </section>
 
           <section className="bg-slate-50 p-5 rounded-2xl border border-slate-200 mt-6">
-            <h3 className="text-base font-bold text-slate-800 mb-1">
+            <h3 className="text-base font-bold text-slate-900 mb-1">
               5. Contato DPO (Encarregado de Dados)
             </h3>
             <p className="text-sm">
@@ -95,7 +96,7 @@ export default function policalegal({ isOpen, onClose }) {
               <br />
               <a
                 href="mailto:vigilanciafloriano@gmail.com"
-                className="text-[#054060] font-bold hover:underline mt-2 inline-block"
+                className="text-brand-800 font-bold hover:underline mt-2 inline-block"
               >
                 vigilanciafloriano@gmail.com
               </a>
@@ -104,10 +105,10 @@ export default function policalegal({ isOpen, onClose }) {
         </div>
 
         {/* Rodapé do Modal */}
-        <div className="p-5 border-t border-slate-100 flex justify-end bg-slate-50/50 rounded-b-3xl">
+        <div className="px-6 py-4 border-t border-slate-200 flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 text-sm font-semibold text-white bg-[#054060] rounded-xl hover:bg-[#085883] transition-colors focus:ring-4 focus:ring-[#054060]/20 hover:cursor-pointer"
+            className="px-6 py-2.5 text-sm font-semibold text-white bg-brand-800 rounded-xl hover:bg-brand-700 transition-colors focus:ring-4 focus:ring-brand-800/20 cursor-pointer"
           >
             Compreendi e Fechar
           </button>

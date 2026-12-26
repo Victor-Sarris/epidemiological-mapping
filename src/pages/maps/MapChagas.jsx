@@ -2267,7 +2267,7 @@ export default function MapChagas({ isPrivateView = false }) {
   ]);
 
   return (
-    <div className="flex h-screen w-full bg-slate-50 overflow-hidden bg-linear-to-r from-[#ffffff] via-[#d8e4ed] to-[#c8dbe8]">
+    <div className="flex h-screen w-full bg-slate-100 overflow-hidden">
       <Helmet>
         <title>Mapa Epidemiológico - Chagas</title>
       </Helmet>
@@ -2284,23 +2284,24 @@ export default function MapChagas({ isPrivateView = false }) {
       )}
 
       <div className="flex-1 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden ml-0 md:ml-[var(--sidebar-width,16rem)] transition-all duration-300">
-        <header className="px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-lg border-b border-white/10">
+        <header className="px-4 md:px-8 h-16 shrink-0 flex items-center justify-between sticky top-0 z-30 bg-white border-b border-slate-200">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition-all"
+              aria-label="Abrir menu"
+              className="md:hidden -ml-1 p-2 text-slate-700 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors"
             >
-              <Menu className="size-6" />
+              <Menu className="size-5" />
             </button>
-            <div className="flex items-center gap-3 text-white">
-              <div className="p-2 bg-white/10 rounded-xl shadow-inner">
-                <MapIcon className="size-5 md:size-6 text-blue-100" />
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:block text-brand-600">
+                <MapIcon className="size-5" />
               </div>
               <div>
-                <h2 className="text-lg md:text-xl font-extrabold tracking-tight">
+                <h2 className="text-base md:text-lg font-bold leading-tight text-slate-900">
                   Mapa Epidemiológico
                 </h2>
-                <p className="text-xs text-blue-200/80 font-medium">
+                <p className="text-xs text-slate-500">
                   Casos de Chagas
                 </p>
               </div>
@@ -2308,8 +2309,8 @@ export default function MapChagas({ isPrivateView = false }) {
           </div>
         </header>
 
-        <main className="flex-1 p-2 md:p-6 relative flex flex-col">
-          <div className="relative w-full h-full rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-200 flex-1">
+        <main className="flex-1 relative flex flex-col">
+          <div className="relative w-full h-full overflow-hidden bg-slate-200 flex-1">
             {isPrivateView ? (
               <EndemiasFilterPrivate
                 selected={endemiaAtual}
@@ -2331,10 +2332,10 @@ export default function MapChagas({ isPrivateView = false }) {
               <div className="relative w-full h-full">
                 <div
                   ref={searchContainerRef}
-                  className="absolute top-20 left-4 w-[44%] md:top-7 md:left-1/2 md:-translate-x-1/2 md:w-80 z-20"
+                  className="absolute top-[4.25rem] left-4 w-[44%] md:top-4 md:left-1/2 md:-translate-x-1/2 md:w-80 z-20"
                 >
                   <div className="relative">
-                    <div className="flex items-center gap-2 bg-white rounded-xl shadow-lg border border-slate-200 px-3 py-2 focus-within:ring-2 focus-within:ring-blue-400/40 transition">
+                    <div className="flex items-center gap-2 h-11 bg-white rounded-xl shadow-lg border border-slate-200 px-3 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition">
                       <Search className="size-4 text-slate-400 shrink-0" />
                       <input
                         type="text"
@@ -2373,7 +2374,7 @@ export default function MapChagas({ isPrivateView = false }) {
                                   onClick={() => handleSelectUbs(place)}
                                   className={`w-full flex items-center gap-3 px-3 py-2 text-left transition-colors ${
                                     idx === selectedIndex
-                                      ? "bg-blue-50"
+                                      ? "bg-brand-50"
                                       : "hover:bg-slate-50"
                                   }`}
                                 >
@@ -2381,7 +2382,7 @@ export default function MapChagas({ isPrivateView = false }) {
                                     className="size-7 rounded-full flex items-center justify-center shrink-0 border-2 border-white shadow-sm"
                                     style={{ backgroundColor: place.color }}
                                   >
-                                    <span className="text-white text-[10px] font-bold">
+                                    <span className="text-white text-[11px] font-bold">
                                       U
                                     </span>
                                   </div>
@@ -2466,10 +2467,10 @@ export default function MapChagas({ isPrivateView = false }) {
                           />
 
                           <div
-                            className="size-7 rounded-full border-[3px] border-white shadow-md flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:shadow-xl z-10"
+                            className="size-7 rounded-full border-[3px] border-white shadow-md flex items-center justify-center transition-transform duration-200 group-hover:scale-115 z-10"
                             style={{ backgroundColor: place.color }}
                           >
-                            <p className="text-white font-bold text-[10px]">
+                            <p className="text-white font-bold text-[11px]">
                               U
                             </p>
                           </div>
@@ -2477,7 +2478,7 @@ export default function MapChagas({ isPrivateView = false }) {
                         {zoomAtual >= 15 && (
                           <MarkerLabel
                             position="bottom"
-                            className="rounded-2xl flex bg-white/35 p-1 gap-1.5 text-xs font-medium"
+                            className="rounded-md flex bg-white/90 px-2 py-0.5 gap-1.5 text-slate-800 shadow-sm text-xs font-medium"
                           >
                             {place.label}
                           </MarkerLabel>
@@ -2496,7 +2497,7 @@ export default function MapChagas({ isPrivateView = false }) {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
 
                           {/* Badge de Categoria */}
-                          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
+                          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">
                             {place.category}
                           </span>
                         </div>
@@ -2520,7 +2521,7 @@ export default function MapChagas({ isPrivateView = false }) {
 
                           {/* Horário de Funcionamento */}
                           <div className="flex items-center gap-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">
-                            <Clock className="size-4 text-blue-500" />
+                            <Clock className="size-4 text-brand-500" />
                             <span className="font-medium">{place.hours}</span>
                           </div>
 
@@ -2528,7 +2529,7 @@ export default function MapChagas({ isPrivateView = false }) {
                           <div className="pt-1">
                             <Button
                               size="sm"
-                              className="w-full flex gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200"
+                              className="w-full flex gap-2 bg-brand-800 hover:bg-brand-700 text-white transition-all duration-200"
                               onClick={() => {
                                 const url = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
                                 window.open(url, "_blank");
@@ -2546,7 +2547,7 @@ export default function MapChagas({ isPrivateView = false }) {
 
                 {hoverInfo && (
                   <div
-                    className="absolute z-50 bg-white backdrop-blur-md text-white px-4 py-2.5 rounded-xl shadow-2xl pointer-events-none border border-slate-700/30 flex flex-col gap-1 min-w-35"
+                    className="absolute z-50 bg-white px-4 py-3 rounded-xl shadow-xl pointer-events-none border border-slate-200 flex flex-col gap-1 min-w-35"
                     style={{
                       left: `${hoverInfo.x + 15}px`,
                       top: `${hoverInfo.y + 15}px`,
@@ -2568,7 +2569,7 @@ export default function MapChagas({ isPrivateView = false }) {
                 )}
               </div>
             )}
-            <div className="absolute top-20 right-4 z-20 flex items-center gap-2">
+            <div className="absolute top-[4.25rem] right-4 z-20 flex items-center gap-2">
               <MapPeriodFilter
                 filtroTipo={filtroPeriodo}
                 setFiltroTipo={setFiltroPeriodo}

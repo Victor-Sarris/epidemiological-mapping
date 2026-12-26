@@ -56,31 +56,31 @@ export default function UserProfileMenu() {
       {/* Botão do Cabeçalho */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 p-1.5 pr-3 rounded-full transition-all duration-200 border active:scale-95 cursor-pointer ${
+        className={`flex items-center gap-2 h-10 pl-1.5 pr-1.5 sm:pr-3 rounded-xl transition-colors duration-200 border cursor-pointer ${
           isOpen
-            ? "bg-white/20 border-white/30"
-            : "border-transparent hover:bg-white/10"
+            ? "bg-slate-100 border-slate-300"
+            : "border-slate-200 hover:bg-slate-50"
         }`}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <UserCircle className="size-7 text-white" />
-        <span className="text-sm font-medium hidden sm:block capitalize text-white">
+        <UserCircle className="size-6 text-brand-600" strokeWidth={1.75} />
+        <span className="text-sm font-medium hidden sm:block capitalize text-slate-800">
           {displayName}
         </span>
         <ChevronDown
-          className={`size-4 text-white/70 transition-transform duration-200 hidden sm:block ${
+          className={`size-4 text-slate-400 transition-transform duration-200 hidden sm:block ${
             isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200 origin-top-right">
+        <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200 origin-top-right">
           {/* Cabeçalho do Dropdown (Informações do Usuário) */}
-          <div className="p-5 bg-gradient-to-br from-slate-50 to-slate-100 border-b border-slate-100 flex flex-col items-center text-center">
+          <div className="p-5 border-b border-slate-200 flex flex-col items-center text-center">
             {/* Avatar Maior */}
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3 border-4 border-white shadow-sm overflow-hidden">
+            <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mb-3 overflow-hidden">
               {user?.avatar ? (
                 <img
                   src={user.avatar}
@@ -88,7 +88,7 @@ export default function UserProfileMenu() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <UserCircle className="size-10 text-blue-600" />
+                <UserCircle className="size-9 text-brand-600" />
               )}
             </div>
 
@@ -109,9 +109,9 @@ export default function UserProfileMenu() {
               )}
 
               {user?.role && (
-                <div className="inline-flex items-center gap-1 px-2.5 py-1 mt-1 rounded-full bg-blue-100 text-blue-700 w-max">
+                <div className="inline-flex items-center gap-1 px-2.5 py-1 mt-1 rounded-full bg-brand-50 text-brand-700 w-max">
                   <Shield className="size-3" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
+                  <span className="text-xs font-medium">
                     {user.role}
                   </span>
                 </div>
@@ -119,9 +119,9 @@ export default function UserProfileMenu() {
             </div>
 
             {/* Status Online */}
-            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 w-max">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="text-[10px] font-bold uppercase tracking-wider">
+            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 w-max">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="text-xs font-medium">
                 Online
               </span>
             </div>
@@ -145,9 +145,7 @@ export default function UserProfileMenu() {
               Configurações
             </button> */}
 
-            <hr className="my-1 border-slate-100" />
-
-            <button
+                        <button
               onClick={handleLogout}
               className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors text-left cursor-pointer"
             >

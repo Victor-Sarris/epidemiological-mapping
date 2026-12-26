@@ -5,31 +5,26 @@ import { Line, LineChart, ResponsiveContainer } from "recharts";
 
 const COLOR_MAP = {
   blue: {
-    border: "border-l-blue-500",
     text: "text-blue-600",
     bg: "bg-blue-50",
-    spark: "#3b82f6",
+    spark: "#1f769f",
   },
   emerald: {
-    border: "border-l-emerald-500",
     text: "text-emerald-600",
     bg: "bg-emerald-50",
     spark: "#10b981",
   },
   amber: {
-    border: "border-l-amber-500",
     text: "text-amber-600",
     bg: "bg-amber-50",
     spark: "#f59e0b",
   },
   rose: {
-    border: "border-l-rose-500",
     text: "text-rose-600",
     bg: "bg-rose-50",
     spark: "#e11d48",
   },
   green: {
-    border: "border-l-green-500",
     text: "text-green-600",
     bg: "bg-green-50",
     spark: "#22c55e",
@@ -38,7 +33,7 @@ const COLOR_MAP = {
 
 export default function KpisGrid({ kpis }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
       {kpis.map((kpi, idx) => {
         const colors = COLOR_MAP[kpi.color] || COLOR_MAP.blue;
         const trend = kpi.trend || "neutral";
@@ -49,23 +44,25 @@ export default function KpisGrid({ kpis }) {
         return (
           <div
             key={idx}
-            className={`bg-white rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] transition-all duration-300 border border-slate-100 p-5 md:p-6 border-l-4 ${colors.border} flex flex-col justify-between group`}
+            className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col"
           >
             <div className="flex justify-between items-start gap-3">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-1 truncate">
-                  {kpi.title}
-                </p>
-                <h3 className="text-3xl sm:text-[28px] font-extrabold text-slate-800 tracking-tight leading-none">
-                  {kpi.value}
-                </h3>
-              </div>
+              <p className="text-sm font-medium text-slate-600 leading-snug">
+                {kpi.title}
+              </p>
               <div
-                className={`p-2.5 rounded-xl ${colors.bg} ${colors.text} group-hover:scale-110 transition-transform duration-300 shrink-0`}
+                className={`size-8 flex items-center justify-center rounded-lg ${colors.bg} ${colors.text} shrink-0`}
               >
-                <kpi.icon className="size-5" strokeWidth={2.2} />
+                <kpi.icon className="size-4" strokeWidth={2.2} />
               </div>
             </div>
+            <h3
+              className={`figure-number text-slate-900 mt-2 break-words ${
+                String(kpi.value).length > 10 ? "text-xl" : "text-3xl"
+              }`}
+            >
+              {kpi.value}
+            </h3>
 
             {temSparkline && (
               <div className="h-8 -mx-2 mt-3">
@@ -84,14 +81,14 @@ export default function KpisGrid({ kpis }) {
               </div>
             )}
 
-            <div className="flex items-center justify-between mt-4 gap-2">
-              <p className="text-[11px] font-medium text-slate-400 truncate">
+            <div className="flex items-center justify-between mt-auto pt-2 gap-2">
+              <p className="text-[13px] text-slate-500 truncate">
                 {kpi.subtext}
               </p>
 
               {trend !== "neutral" && (
                 <div
-                  className={`flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full shrink-0 ${
+                  className={`flex items-center gap-0.5 text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded-md shrink-0 ${
                     trend === "up"
                       ? "bg-rose-50 text-rose-600"
                       : "bg-emerald-50 text-emerald-600"

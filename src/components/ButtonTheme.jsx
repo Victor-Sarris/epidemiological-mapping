@@ -46,7 +46,7 @@ export default function ButtonTheme({
 
   return (
     <div
-      className={`absolute top-4 md:top-6 right-4 z-20 flex items-center gap-2 ${className || ""}`}
+      className={`absolute top-4 right-4 z-30 flex items-center gap-2 ${className || ""}`}
     >
       {/* Dropdown de Estilo de Mapa */}
       <div ref={dropdownRef} className="relative">
@@ -54,15 +54,15 @@ export default function ButtonTheme({
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-slate-200/60 hover:bg-white hover:shadow-xl active:scale-95 transition-all duration-300 cursor-pointer ${
-            isOpen ? "ring-2 ring-[#4180ab]/30 border-[#4180ab]/40" : ""
+          className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white rounded-xl shadow-lg border border-slate-200 hover:border-slate-300 transition-colors duration-200 cursor-pointer ${
+            isOpen ? "ring-2 ring-brand-500/20 border-brand-500" : ""
           }`}
         >
           <Layers
             className={`size-4 shrink-0 transition-colors ${
               isOpen
-                ? "text-[#4180ab]"
-                : "text-slate-400 group-hover:text-[#4180ab]"
+                ? "text-brand-500"
+                : "text-slate-400 group-hover:text-brand-500"
             }`}
           />
           <span className="text-sm font-semibold text-slate-700 max-w-[110px] sm:max-w-none truncate">
@@ -77,9 +77,9 @@ export default function ButtonTheme({
 
         {/* Menu Dropdown */}
         {isOpen && (
-          <div className="absolute top-full right-0 mt-2 w-60 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden z-30 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right">
-            <div className="px-4 py-3 border-b border-slate-100 bg-slate-50/50">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="absolute top-full right-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-30 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right">
+            <div className="px-4 py-3 border-b border-slate-200">
+              <p className="text-sm font-bold font-display text-slate-900">
                 Estilo do Mapa
               </p>
             </div>
@@ -93,24 +93,24 @@ export default function ButtonTheme({
                     onClick={() => handleSelect(style.value)}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 group ${
                       isActive
-                        ? "bg-[#4180ab]/10 text-[#4180ab]"
-                        : "hover:bg-slate-50 text-slate-700"
+                        ? "bg-brand-50 text-brand-800"
+                        : "hover:bg-slate-100 text-slate-700"
                     }`}
                   >
                     <div className="flex flex-col min-w-0 flex-1">
                       <span
-                        className={`text-sm font-semibold truncate ${
-                          isActive ? "text-[#4180ab]" : "text-slate-700"
+                        className={`text-sm font-medium truncate ${
+                          isActive ? "text-brand-800" : "text-slate-700"
                         }`}
                       >
                         {style.label}
                       </span>
-                      <span className="text-[11px] text-slate-400 truncate">
+                      <span className="text-xs text-slate-500 truncate">
                         {style.desc}
                       </span>
                     </div>
                     {isActive && (
-                      <Check className="size-4 shrink-0 text-[#4180ab]" />
+                      <Check className="size-4 shrink-0 text-brand-500" />
                     )}
                   </button>
                 );

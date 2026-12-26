@@ -87,9 +87,9 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
     });
 
   return (
-    <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-500">
+    <div className="space-y-4 md:space-y-5 animate-in fade-in duration-500">
       {/* Linha 1: KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
         <KpiCard
           title="Total de Notificações"
           value={totalCasos}
@@ -123,45 +123,42 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
       </div>
 
       {/* Linha 2: Gráfico de Curva e Distribuição por UBS */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6">
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
+          <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
             <Activity className="size-5 text-purple-600" /> Curva de
             Notificações
           </h3>
           <div className="h-60 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={dadosEvolucao}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  stroke="#f1f5f9"
-                />
+                <CartesianGrid vertical={false} stroke="#e5ecf0" />
                 <XAxis
                   dataKey="data"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#64748b", fontSize: 12 }}
+                  tick={{ fill: "#526673", fontSize: 12 }}
                   minTickGap={20}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#64748b", fontSize: 12 }}
+                  tick={{ fill: "#526673", fontSize: 12 }}
                   width={30}
                 />
                 <Tooltip
                   contentStyle={{
-                    borderRadius: "12px",
-                    border: "none",
-                    boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                    borderRadius: 10,
+                    border: "1px solid #d9e2e8",
+                    boxShadow: "0 6px 18px -6px rgb(5 36 56 / 0.18)",
+                    fontSize: 13,
                   }}
                 />
                 <Line
                   type="monotone"
                   dataKey="casos"
                   stroke="#8b5cf6"
-                  strokeWidth={3}
+                  strokeWidth={2}
                   dot={{
                     r: 4,
                     fill: "#8b5cf6",
@@ -180,8 +177,8 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
       </div>
 
       {/* LINHA 3: Casos Recentes + Gráfico de Rosca */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 flex flex-col">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
+        <div className="lg:col-span-2 flex">
           <CasosRecentes
             casos={casosRecentesFormatados}
             onSelectPaciente={(paciente) => {
@@ -190,8 +187,8 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
           />
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 flex flex-col">
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col">
+          <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
             <AlertCircle className="size-5 text-purple-600" /> Classificação
             Clínica
           </h3>
@@ -202,9 +199,10 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
                   data={dadosTiposSifilis}
                   cx="50%"
                   cy="50%"
-                  innerRadius={50}
-                  outerRadius={80}
-                  paddingAngle={5}
+                  innerRadius={58}
+                  outerRadius={82}
+                  paddingAngle={2}
+                  stroke="none"
                   dataKey="value"
                 >
                   {dadosTiposSifilis.map((entry, index) => (
@@ -216,9 +214,10 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    borderRadius: "12px",
-                    border: "none",
-                    boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                    borderRadius: 10,
+                    border: "1px solid #d9e2e8",
+                    boxShadow: "0 6px 18px -6px rgb(5 36 56 / 0.18)",
+                    fontSize: 13,
                   }}
                 />
               </PieChart>
@@ -228,10 +227,10 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
             {dadosTiposSifilis.map((entry, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-600"
+                className="flex items-center gap-1.5 text-[13px] text-slate-600"
               >
                 <span
-                  className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shrink-0"
+                  className="size-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: COLORS[idx % COLORS.length] }}
                 ></span>
                 {entry.name}: {entry.value}
@@ -246,25 +245,23 @@ export default function DashboardSifilis({ pacientes, distribuicaoUbs }) {
 
 function KpiCard({ title, value, icon: Icon, color, bgLight, subtitle }) {
   return (
-    <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3 sm:gap-4 transition-transform hover:-translate-y-1 duration-300">
-      <div
-        className={`shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center ${bgLight}`}
-      >
-        <Icon className={`size-6 sm:size-7 ${color.replace("bg-", "text-")}`} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs sm:text-sm font-semibold text-slate-500 truncate">
+    <div className="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-medium text-slate-600 leading-snug">
           {title}
         </p>
-        <h4 className="text-xl sm:text-2xl font-black text-slate-800">
-          {value}
-        </h4>
-        {subtitle && (
-          <p className="text-[10px] sm:text-xs font-medium text-slate-400 mt-0.5 truncate">
-            {subtitle}
-          </p>
-        )}
+        <div
+          className={`shrink-0 size-8 rounded-lg flex items-center justify-center ${bgLight}`}
+        >
+          <Icon className={`size-4 ${color.replace("bg-", "text-")}`} />
+        </div>
       </div>
+      <h4 className="figure-number text-3xl text-slate-900 mt-2 break-words">
+        {value}
+      </h4>
+      {subtitle && (
+        <p className="text-[13px] text-slate-500 mt-1 truncate">{subtitle}</p>
+      )}
     </div>
   );
 }

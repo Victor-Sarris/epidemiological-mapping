@@ -198,11 +198,11 @@ const PERIODO_OPTIONS = [
 const DashboardSkeleton = () => (
   <div className="space-y-6 animate-pulse">
     {/* KPIs Skeleton */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
       {[1, 2, 3, 4].map((i) => (
         <div
           key={i}
-          className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 md:p-6 border-l-4 border-l-slate-200"
+          className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6"
         >
           <div className="flex justify-between items-start">
             <div className="space-y-2 flex-1">
@@ -220,13 +220,13 @@ const DashboardSkeleton = () => (
     </div>
 
     {/* Linha 2: Curva + Donut */}
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 md:p-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
+      <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
         <div className="h-5 w-40 bg-slate-200 rounded mb-3"></div>
         <div className="h-4 w-64 bg-slate-100 rounded mb-6"></div>
         <div className="h-52 bg-slate-100 rounded"></div>
       </div>
-      <div className="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 md:p-6">
+      <div className="lg:col-span-1 bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
         <div className="h-5 w-32 bg-slate-200 rounded mb-3"></div>
         <div className="h-4 w-48 bg-slate-100 rounded mb-6"></div>
         <div className="h-52 flex items-center justify-center">
@@ -236,11 +236,11 @@ const DashboardSkeleton = () => (
     </div>
 
     {/* Linha 3: Perfil + Distribuição + Casos Recentes */}
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
       {[1, 2, 3].map((i) => (
         <div
           key={i}
-          className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 md:p-6"
+          className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6"
         >
           <div className="h-5 w-40 bg-slate-200 rounded mb-3"></div>
           <div className="h-4 w-52 bg-slate-100 rounded mb-6"></div>
@@ -797,27 +797,27 @@ export default function Dashboard({ isPrivateView = false }) {
         />
       )}
       <div className="flex-1 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden ml-0 md:ml-[var(--sidebar-width,16rem)] transition-all duration-300">
-        <header className="px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-b border-white/10 select-none">
+        <header className="px-4 md:px-8 h-16 shrink-0 flex items-center justify-between sticky top-0 z-30 bg-white border-b border-slate-200">
           <div className="flex items-center gap-3 md:gap-4">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2.5 text-white bg-white/10 rounded-xl hover:bg-white/20 shadow-inner active:scale-95 transition-all"
+              aria-label="Abrir menu"
+              className="md:hidden -ml-1 p-2 text-slate-700 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors"
             >
               <Menu className="size-5 sm:size-6" />
             </button>
 
-            <div className="flex items-center gap-3 text-white">
-              {/* Ícone com container de vidro */}
-              <div className="hidden sm:flex p-2 bg-white/10 rounded-xl shadow-inner border border-white/5">
-                <LayoutDashboard className="size-5 text-blue-100" />
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:block text-brand-600">
+                <LayoutDashboard className="size-5" />
               </div>
 
               {/* Título com melhor tipografia */}
               <div>
-                <h2 className="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white truncate">
+                <h2 className="text-base md:text-lg font-bold leading-tight text-slate-900 truncate">
                   {isUBSView ? "Painel da Unidade" : "Dados Gerais"}
                 </h2>
-                <p className="text-[10px] sm:text-xs text-blue-200/80 font-medium hidden sm:block">
+                <p className="text-xs text-slate-500 hidden sm:block">
                   Sistema de Gestão Epidemiológica
                 </p>
               </div>
@@ -832,56 +832,50 @@ export default function Dashboard({ isPrivateView = false }) {
                 onClick={handleInstallClick}
                 aria-label="Instalar aplicativo"
                 title="Instalar aplicativo"
-                className="md:hidden relative group inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold tracking-wide shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/20 backdrop-blur-md active:scale-95 transition-all duration-300 whitespace-nowrap shrink-0 overflow-hidden"
+                className="md:hidden inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl bg-brand-800 hover:bg-brand-700 text-white text-sm font-semibold transition-colors duration-200 whitespace-nowrap shrink-0"
               >
-                {/* Efeito de brilho ao passar o mouse */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-
-                <Download className="size-4 shrink-0 drop-shadow-md" />
-                <span className="drop-shadow-md">Instalar</span>
+                <Download className="size-4 shrink-0" />
+                <span>Instalar</span>
               </button>
             )}
 
-            {/* Profile Menu (Adicionado um wrapper de vidro para combinar) */}
-            <div className="p-1 bg-white/5 rounded-full border border-white/10 shadow-sm backdrop-blur-sm">
-              <UserProfileMenu className="hover:cursor-pointer" />
-            </div>
+            <UserProfileMenu className="hover:cursor-pointer" />
           </div>
         </header>
 
-        <main className="p-4 md:p-8 space-y-6 w-full max-w-7xl mx-auto overflow-x-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
-            <div>
-              <p className="text-sm md:text-base text-slate-500 mt-1">
+        <main className="p-4 md:p-8 space-y-4 md:space-y-5 w-full max-w-7xl mx-auto overflow-x-clip">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="lg:min-w-60 lg:flex-1 lg:basis-60">
+              <p className="text-[15px] text-slate-600">
                 Acompanhamento epidemiológico dos casos de{" "}
                 {endemiaSelecionada.nome}
                 {isUBSView ? " na sua unidade" : ""}
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto lg:justify-end">
               <div className="flex flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={copiarLink}
                   title="Compartilhar link com os filtros atuais"
-                  className={`group flex items-center justify-center gap-2 p-2.5 sm:px-3 sm:py-3 rounded-xl border transition-all duration-300 cursor-pointer shrink-0 ${
+                  className={`group flex items-center justify-center gap-2 h-11 min-w-11 px-3 rounded-xl border transition-colors duration-200 cursor-pointer shrink-0 ${
                     copiado
                       ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                      : "bg-white border-slate-200 hover:border-slate-300 text-slate-700 shadow-sm hover:shadow"
+                      : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                   }`}
                 >
                   {copiado ? (
                     <>
-                      <Check className="size-5 text-emerald-600" />
-                      <span className="hidden sm:inline text-xs sm:text-sm font-semibold text-emerald-700">
+                      <Check className="size-4 text-emerald-600" />
+                      <span className="hidden sm:inline text-sm font-medium text-emerald-700">
                         Link copiado!
                       </span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="size-5 text-slate-500 group-hover:scale-110 transition-transform duration-200" />
-                      <span className="hidden sm:inline text-xs sm:text-sm font-semibold">
+                      <Share2 className="size-4 text-slate-500" />
+                      <span className="hidden sm:inline text-sm font-medium">
                         Compartilhar
                       </span>
                     </>
@@ -900,26 +894,26 @@ export default function Dashboard({ isPrivateView = false }) {
                     }
                     className={`flex items-center justify-between w-full bg-white border ${
                       isPeriodoDropdownOpen
-                        ? "border-[#4180ab] ring-2 ring-[#4180ab]/20"
+                        ? "border-brand-500 ring-2 ring-brand-500/20"
                         : "border-slate-200 hover:border-slate-300"
-                    } text-slate-700 rounded-xl px-4 py-2.5 sm:px-5 sm:py-3 outline-none shadow-sm transition-all hover:shadow cursor-pointer`}
+                    } text-slate-700 rounded-xl h-11 px-4 gap-2 transition-colors cursor-pointer`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <CalendarDays className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 shrink-0" />
+                      <CalendarDays className="size-4 text-slate-500 shrink-0" />
                       <span className="text-sm font-medium truncate text-slate-700">
                         {PERIODO_OPTIONS.find((opt) => opt.value === filtroTipo)
                           ?.label || "Selecione"}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 sm:w-5 sm:h-5 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      className={`size-4 text-slate-500 shrink-0 transition-transform duration-200 ${
                         isPeriodoDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
                   {isPeriodoDropdownOpen && (
-                    <div className="absolute top-full right-0 sm:left-0 mt-2 w-full sm:w-56 bg-white border border-slate-100 shadow-xl rounded-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
+                    <div className="absolute top-full right-0 sm:left-0 mt-2 w-full sm:w-56 bg-white border border-slate-200 shadow-xl rounded-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
                       <div className="p-1 flex flex-col">
                         {PERIODO_OPTIONS.map((opcao) => {
                           const isSelected = filtroTipo === opcao.value;
@@ -936,13 +930,13 @@ export default function Dashboard({ isPrivateView = false }) {
                               }}
                               className={`flex items-center justify-between w-full px-3 py-2.5 text-sm text-left rounded-lg transition-colors cursor-pointer ${
                                 isSelected
-                                  ? "bg-[#4180ab]/10 text-[#4180ab] font-bold"
+                                  ? "bg-brand-50 text-brand-800 font-semibold"
                                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
                               }`}
                             >
                               <span className="truncate">{opcao.label}</span>
                               {isSelected && (
-                                <Check className="w-4 h-4 text-[#4180ab]" />
+                                <Check className="w-4 h-4 text-brand-500" />
                               )}
                             </button>
                           );
@@ -955,12 +949,12 @@ export default function Dashboard({ isPrivateView = false }) {
 
               {/* 📆 Datas personalizadas */}
               {filtroTipo === "personalizado" && (
-                <div className="flex items-center justify-center gap-2 animate-in fade-in zoom-in-95 duration-200 bg-white border border-slate-200 p-1 rounded-lg shadow-sm w-full sm:w-auto">
+                <div className="flex items-center justify-center gap-2 animate-in fade-in zoom-in-95 duration-200 bg-white border border-slate-200 p-1 h-11 rounded-xl w-full sm:w-auto">
                   <input
                     type="date"
                     value={dataInicio}
                     onChange={(e) => setDataInicio(e.target.value)}
-                    className="text-sm text-slate-700 bg-transparent rounded-md px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#4180ab]/50 hover:bg-slate-50 cursor-pointer"
+                    className="text-sm text-slate-700 bg-transparent rounded-md px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500/50 hover:bg-slate-50 cursor-pointer"
                   />
                   <span className="text-slate-300 font-medium text-sm">
                     até
@@ -969,7 +963,7 @@ export default function Dashboard({ isPrivateView = false }) {
                     type="date"
                     value={dataFim}
                     onChange={(e) => setDataFim(e.target.value)}
-                    className="text-sm text-slate-700 bg-transparent rounded-md px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#4180ab]/50 hover:bg-slate-50 cursor-pointer"
+                    className="text-sm text-slate-700 bg-transparent rounded-md px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500/50 hover:bg-slate-50 cursor-pointer"
                   />
                 </div>
               )}
@@ -980,7 +974,7 @@ export default function Dashboard({ isPrivateView = false }) {
                   options={endemiasDisponiveis}
                   value={endemiaSelecionada}
                   onChange={setEndemiaSelecionada}
-                  className={"cursor-pointer bg-amber-400"}
+                  className={"cursor-pointer"}
                 />
               </div>
             </div>
@@ -1018,7 +1012,7 @@ export default function Dashboard({ isPrivateView = false }) {
                   <KpisGrid kpis={kpis} />
 
                   {/* Linha 2: Curva + Donut */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
                     <div className="lg:col-span-2 overflow-hidden w-full">
                       <CurvaEpidemica pacientes={pacientesFiltrados} />
                     </div>
@@ -1028,7 +1022,7 @@ export default function Dashboard({ isPrivateView = false }) {
                   </div>
 
                   {/* Linha 3: Perfil + Distribuição + Casos Recentes */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
                     <div className="lg:col-span-1 overflow-hidden w-full">
                       <PerfilDemografico pacientes={pacientesFiltrados} />
                     </div>
@@ -1062,7 +1056,7 @@ export default function Dashboard({ isPrivateView = false }) {
 
                   {showExtraCharts && (
                     <>
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
                         <ComparativoMensal
                           pacientes={pacientesFiltrados}
                           escopo={escopoDados}

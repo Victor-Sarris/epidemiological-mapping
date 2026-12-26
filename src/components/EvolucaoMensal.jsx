@@ -47,16 +47,16 @@ export default function EvolucaoMensal({ pacientes = [], escopo = "unidade" }) {
       : `${total} casos nos últimos ${dados.length || 12} meses · município`;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] transition-shadow duration-300 p-5 md:p-6 flex flex-col w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 flex flex-col w-full overflow-hidden">
       <div className="mb-5 flex items-start gap-3">
-        <div className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]">
+        <div className="pt-1 text-slate-400">
           <Activity className="size-4" strokeWidth={2.2} aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-slate-800 tracking-tight">
+          <h3 className="text-base font-bold text-slate-900">
             Evolução Mensal
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">{subtitulo}</p>
+          <p className="text-[13px] text-slate-500 mt-0.5">{subtitulo}</p>
         </div>
       </div>
 
@@ -92,31 +92,27 @@ export default function EvolucaoMensal({ pacientes = [], escopo = "unidade" }) {
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#4180ab" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#4180ab" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#1f769f" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="#1f769f" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  stroke="#f1f5f9"
-                />
+                <CartesianGrid vertical={false} stroke="#e5ecf0" />
                 <XAxis
                   dataKey="data"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#526673", fontSize: 12 }}
                   minTickGap={20}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#526673", fontSize: 12 }}
                   allowDecimals={false}
                   domain={[0, "dataMax + 2"]}
                 />
                 <Tooltip
-                  cursor={{ fill: "rgba(65,128,171,0.06)" }}
+                  cursor={{ stroke: "#b8c6cf", strokeWidth: 1 }}
                   contentStyle={{
                     borderRadius: 12,
                     border: "1px solid #e2e8f0",
@@ -133,27 +129,27 @@ export default function EvolucaoMensal({ pacientes = [], escopo = "unidade" }) {
                 />
                 <ReferenceLine
                   y={media}
-                  stroke="#f59e0b"
+                  stroke="#526673"
                   strokeDasharray="4 4"
                   strokeWidth={1.5}
                   label={{
                     value: `média ${media}`,
                     position: "insideTopRight",
-                    fontSize: 10,
-                    fill: "#f59e0b",
+                    fontSize: 12,
+                    fill: "#526673",
                     fontWeight: 600,
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="casos"
-                  stroke="#4180ab"
-                  strokeWidth={3}
+                  stroke="#1f769f"
+                  strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#evolucaoCasos)"
                   dot={{
                     r: 3.5,
-                    fill: "#4180ab",
+                    fill: "#1f769f",
                     strokeWidth: 2,
                     stroke: "#fff",
                   }}
@@ -170,7 +166,7 @@ export default function EvolucaoMensal({ pacientes = [], escopo = "unidade" }) {
                     label={{
                       value: `pico ${pico.casos}`,
                       position: "top",
-                      fontSize: 10,
+                      fontSize: 12,
                       fill: "#054060",
                       fontWeight: 700,
                     }}

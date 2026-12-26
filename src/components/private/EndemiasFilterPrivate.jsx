@@ -173,7 +173,7 @@ export default function EndemiasFilter({
   return (
     <div
       ref={dropdownRef}
-      className={`absolute top-4 left-4 md:top-6 md:left-6 z-20 ${className || ""}`}
+      className={`absolute top-4 left-4 z-30 ${className || ""}`}
     >
       {/* Botão Principal */}
       <button
@@ -181,49 +181,43 @@ export default function EndemiasFilter({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-label="Selecionar agravo"
-        className={`group flex items-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-2 rounded-xl sm:rounded-2xl shadow-lg border transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-95 ${
+        className={`group flex items-center gap-2.5 h-11 bg-white pl-1.5 pr-3 rounded-xl shadow-lg border transition-colors duration-200 cursor-pointer ${
           isOpen
-            ? "border-[#4180ab]/50 ring-2 ring-[#4180ab]/20"
-            : "border-slate-200/70 hover:border-slate-300"
+            ? "border-brand-500 ring-2 ring-brand-500/20"
+            : "border-slate-200 hover:border-slate-300"
         }`}
       >
         <div
-          className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl ${selectedItem.bg} ${selectedItem.color} transition-transform group-hover:scale-105`}
+          className={`p-2 rounded-lg ${selectedItem.bg} ${selectedItem.color}`}
         >
           <SelectedIcon className="size-4" />
         </div>
 
         <div className="flex flex-col items-start min-w-0">
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider leading-none hidden sm:block">
-            Agravo
-          </span>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap truncate max-w-[100px] sm:max-w-none">
+          <span className="text-sm font-semibold text-slate-900 whitespace-nowrap truncate max-w-[100px] sm:max-w-none">
             {selectedItem.name}
           </span>
         </div>
 
         <ChevronDown
           className={`size-4 text-slate-500 shrink-0 transition-transform duration-300 ml-1 ${
-            isOpen ? "rotate-180 text-[#4180ab]" : ""
+            isOpen ? "rotate-180 text-brand-500" : ""
           }`}
         />
       </button>
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="mt-2 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-left w-72 sm:w-80">
+        <div className="mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-left w-72 sm:w-80">
           {/* Header */}
-          <div className="px-4 py-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
             <div>
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <h4 className="text-sm font-bold text-slate-900">
                 Selecione o Agravo
               </h4>
-              <p className="text-[10px] text-slate-400 font-medium mt-0.5">
+              <p className="text-xs text-slate-500">
                 {endemias.length} disponíveis
               </p>
-            </div>
-            <div className="w-6 h-6 rounded-full bg-[#4180ab]/10 flex items-center justify-center">
-              <SelectedIcon className="size-3 text-[#4180ab]" />
             </div>
           </div>
 
@@ -237,31 +231,29 @@ export default function EndemiasFilter({
                   <button
                     key={item.id}
                     onClick={() => handleSelection(item)}
-                    className={`relative flex flex-col items-center gap-2 p-3 rounded-xl transition-all duration-200 cursor-pointer group ${
+                    className={`relative flex items-center gap-2.5 p-2 rounded-xl transition-colors duration-200 cursor-pointer group ${
                       isActive
-                        ? "bg-[#4180ab]/10 ring-2 ring-[#4180ab]/30"
-                        : `${item.hoverBg} hover:shadow-sm`
+                        ? "bg-brand-50 ring-1 ring-brand-300"
+                        : item.hoverBg
                     }`}
                   >
                     {/* Check no item ativo */}
                     {isActive && (
-                      <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#4180ab] flex items-center justify-center">
-                        <Check
-                          className="size-2.5 text-white"
-                          strokeWidth={3}
-                        />
-                      </div>
+                      <Check
+                        className="absolute right-2 top-1/2 -translate-y-1/2 size-4 text-brand-600"
+                        strokeWidth={2.5}
+                      />
                     )}
 
                     <div
-                      className={`p-2 rounded-xl ${item.bg} ${item.color} transition-transform group-hover:scale-110`}
+                      className={`p-2 rounded-lg shrink-0 ${item.bg} ${item.color}`}
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-4" />
                     </div>
 
                     <span
-                      className={`text-[11px] font-semibold text-center leading-tight ${
-                        isActive ? "text-[#4180ab]" : "text-slate-700"
+                      className={`text-[13px] font-medium text-left leading-tight ${
+                        isActive ? "text-brand-800 pr-5" : "text-slate-700"
                       }`}
                     >
                       {item.name}

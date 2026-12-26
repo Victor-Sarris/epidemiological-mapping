@@ -164,13 +164,13 @@ function RankingCard({ data }) {
   const max = Math.max(...itens.map((i) => Number(i.valor) || 0), 1);
 
   return (
-    <div className="rounded-2xl rounded-tl-sm border border-slate-200/90 bg-white p-4 shadow-sm w-full">
+    <div className="rounded-2xl rounded-tl-sm border border-slate-200 bg-white p-4 w-full">
       <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-        <h3 className="font-semibold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-          <BarChart3 className="size-3.5 text-[#4180ab]" />
+        <h3 className="font-semibold text-slate-800 text-sm flex items-center gap-1.5">
+          <BarChart3 className="size-3.5 text-brand-500" />
           {data.titulo || "Ranking"}
         </h3>
-        <span className="text-[10px] font-medium text-slate-400">
+        <span className="text-[11px] font-medium text-slate-400">
           Top {itens.length}
         </span>
       </div>
@@ -184,7 +184,7 @@ function RankingCard({ data }) {
                   <span
                     className={`w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 ${
                       i === 0
-                        ? "bg-[#054060] text-white"
+                        ? "bg-brand-800 text-white"
                         : "bg-slate-100 text-slate-600"
                     }`}
                   >
@@ -194,14 +194,14 @@ function RankingCard({ data }) {
                     {item.label}
                   </span>
                 </div>
-                <span className="font-bold text-[#054060] tabular-nums ml-2 shrink-0">
+                <span className="font-bold text-brand-800 tabular-nums ml-2 shrink-0">
                   {item.valor}
                 </span>
               </div>
               <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
-                    i === 0 ? "bg-[#054060]" : "bg-[#4180ab]"
+                    i === 0 ? "bg-brand-800" : "bg-brand-500"
                   }`}
                   style={{ width: `${pct}%` }}
                 />
@@ -216,16 +216,16 @@ function RankingCard({ data }) {
 
 function KpiCard({ data }) {
   return (
-    <div className="rounded-2xl rounded-tl-sm border border-[#4180ab]/20 bg-gradient-to-br from-[#054060] to-[#1a5b85] text-white p-4 shadow-sm w-full relative overflow-hidden">
+    <div className="rounded-2xl rounded-tl-sm bg-brand-800 text-white p-4 w-full relative overflow-hidden">
       <Activity className="size-16 text-white/5 absolute -right-2 -bottom-2 pointer-events-none" />
-      <p className="text-[11px] uppercase tracking-wider text-sky-200 font-semibold mb-1">
+      <p className="text-[13px] text-brand-100 mb-1">
         {data.titulo}
       </p>
-      <p className="text-3xl font-extrabold tracking-tight tabular-nums leading-none my-1.5">
+      <p className="text-3xl figure-number leading-none my-1.5">
         {data.valor}
       </p>
       {data.subtitulo && (
-        <p className="text-xs text-sky-100/80 mt-1">{data.subtitulo}</p>
+        <p className="text-xs text-brand-200 mt-1">{data.subtitulo}</p>
       )}
     </div>
   );
@@ -236,9 +236,9 @@ function TabelaCard({ data }) {
   const linhas = Array.isArray(data.linhas) ? data.linhas : [];
 
   return (
-    <div className="rounded-2xl rounded-tl-sm border border-slate-200/90 bg-white p-4 shadow-sm w-full overflow-hidden">
-      <h3 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3 flex items-center gap-1.5">
-        <FileText className="size-3.5 text-[#4180ab]" />
+    <div className="rounded-2xl rounded-tl-sm border border-slate-200 bg-white p-4 w-full overflow-hidden">
+      <h3 className="font-semibold text-slate-800 text-sm mb-3 flex items-center gap-1.5">
+        <FileText className="size-3.5 text-brand-500" />
         {data.titulo || "Detalhamento"}
       </h3>
       <div className="overflow-x-auto -mx-1">
@@ -330,7 +330,7 @@ const mdComponents = {
     <h3 className="font-semibold text-sm mb-1 text-slate-900">{children}</h3>
   ),
   code: ({ children }) => (
-    <code className="bg-slate-100 text-[#054060] px-1.5 py-0.5 rounded text-xs font-mono break-all">
+    <code className="bg-slate-100 text-brand-800 px-1.5 py-0.5 rounded text-xs font-mono break-all">
       {children}
     </code>
   ),
@@ -342,7 +342,7 @@ const mdComponents = {
   a: ({ children, href }) => (
     <a
       href={href}
-      className="text-[#4180ab] font-medium underline underline-offset-2 hover:text-[#054060] break-all"
+      className="text-brand-500 font-medium underline underline-offset-2 hover:text-brand-800 break-all"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -561,7 +561,7 @@ function Support({ isPrivateView = false }) {
   /* -------------------------------- render -------------------------------- */
 
   return (
-    <div className="flex h-screen w-full bg-[#F8FAFC] overflow-hidden text-slate-800 antialiased">
+    <div className="flex h-screen w-full bg-slate-50 overflow-hidden text-slate-800 antialiased">
       <Helmet>
         <title>Central de Ajuda & Suporte</title>
       </Helmet>
@@ -580,23 +580,24 @@ function Support({ isPrivateView = false }) {
 
       <main className="flex-1 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden ml-0 md:ml-[var(--sidebar-width,16rem)] transition-all duration-300">
         {/* TOPBAR MINIMALISTA */}
-        <header className="px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-lg border-b border-white/10">
+        <header className="px-4 md:px-8 h-16 shrink-0 flex items-center justify-between sticky top-0 z-30 bg-white border-b border-slate-200">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition-all"
+              aria-label="Abrir menu"
+              className="md:hidden -ml-1 p-2 text-slate-700 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors"
             >
-              <Menu className="size-6" />
+              <Menu className="size-5" />
             </button>
-            <div className="flex items-center gap-3 text-white">
-              <div className="p-2 bg-white/10 rounded-xl shadow-inner">
-                <HelpCircle className="size-5 md:size-6 text-blue-100" />
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:block text-brand-600">
+                <HelpCircle className="size-5" />
               </div>
               <div>
-                <h2 className="text-lg md:text-xl font-extrabold tracking-tight">
+                <h2 className="text-base md:text-lg font-bold leading-tight text-slate-900">
                   Dúvidas Frequentes
                 </h2>
-                <p className="text-xs text-blue-200/80 font-medium">
+                <p className="text-xs text-slate-500">
                   Ajuda e Suporte
                 </p>
               </div>
@@ -607,42 +608,27 @@ function Support({ isPrivateView = false }) {
         {/* CONTEÚDO PRINCIPAL */}
         <div className="p-4 md:p-8 lg:p-10 w-full max-w-6xl mx-auto space-y-10 pb-28">
           {/* HERO SECTION */}
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#054060] via-[#13547a] to-[#4180ab] text-white p-6 sm:p-10 lg:p-12 shadow-lg border border-white/10">
-            {/* Padrão geométrico sutil */}
-            <div
-              className="absolute inset-0 opacity-10 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
-                backgroundSize: "24px 24px",
-              }}
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"
-              aria-hidden="true"
-            />
-
+          <section className="relative overflow-hidden rounded-3xl bg-brand-900 text-white p-6 sm:p-10 lg:px-12 lg:py-10">
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
               <div className="w-full lg:w-2/3 space-y-5 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-sky-100">
-                  <IoSparkles className="text-sky-300" />
-                  <span>Suporte 24/7 com Inteligência Artificial</span>
-                </div>
-
-                <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15]">
+                <h1 className="text-[28px] sm:text-4xl font-bold tracking-tight leading-[1.15] text-balance">
                   Como podemos ajudar você hoje?
                 </h1>
 
-                <p className="text-sky-100/90 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                <p className="text-brand-100 text-[15px] sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
                   Pesquise em nossa base de conhecimento sobre importação do
                   SINAN, indicadores epidemiológicos ou converse em tempo real
                   com nosso assistente.
                 </p>
 
+                <p className="flex items-center justify-center gap-2 text-[13px] text-brand-200 lg:justify-start">
+                  <IoSparkles aria-hidden="true" />
+                  Suporte 24/7 com Inteligência Artificial
+                </p>
+
                 {/* BARRA DE BUSCA INTEGRADA */}
                 <div className="max-w-xl mx-auto lg:mx-0 pt-1">
-                  <div className="relative flex items-center bg-white rounded-2xl shadow-xl shadow-slate-950/15 p-1.5 focus-within:ring-4 focus-within:ring-sky-300/40 transition-all">
+                  <div className="relative flex items-center bg-white rounded-xl p-1.5 focus-within:ring-3 focus-within:ring-brand-300/50 transition-shadow">
                     <Search
                       className="size-5 text-slate-400 ml-3 shrink-0"
                       aria-hidden="true"
@@ -653,7 +639,7 @@ function Support({ isPrivateView = false }) {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Buscar por 'SINAN', 'Casos em Alerta', 'acesso'..."
                       aria-label="Pesquisar dúvidas frequentes"
-                      className="w-full bg-transparent text-slate-800 placeholder:text-slate-400 text-sm px-3 py-2.5 focus:outline-none"
+                      className="w-full bg-transparent text-slate-900 placeholder:text-slate-500 text-[15px] px-3 py-2 outline-none"
                     />
                     {searchQuery && (
                       <button
@@ -668,7 +654,7 @@ function Support({ isPrivateView = false }) {
                     <button
                       type="button"
                       onClick={() => openChatWithPrompt(searchQuery)}
-                      className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#054060] hover:bg-[#03304a] text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+                      className="hidden sm:inline-flex items-center gap-1.5 px-4 h-10 rounded-lg bg-brand-800 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
                     >
                       <span>Perguntar à IA</span>
                     </button>
@@ -678,25 +664,20 @@ function Support({ isPrivateView = false }) {
 
               {/* MASCOTE INTERATIVO */}
               <div className="hidden md:flex lg:w-1/3 justify-center relative">
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="w-52 h-52 rounded-full border border-white/15 animate-[spin_24s_linear_infinite]" />
-                  <div className="w-40 h-40 rounded-full bg-white/10 blur-xl" />
-                </div>
-
                 <button
                   type="button"
                   onClick={toggleChatbot}
                   aria-label="Iniciar conversa com o mascote assistente"
-                  className="relative z-10 group cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+                  className="relative z-10 group cursor-pointer bg-transparent border-0 p-0 rounded-2xl"
                 >
-                  <div className="absolute -top-4 -left-4 bg-white text-[#054060] text-xs font-bold px-3.5 py-2 rounded-2xl rounded-br-sm shadow-lg opacity-95 group-hover:-translate-y-1 transition-all duration-300 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="absolute -top-4 -left-4 bg-white text-brand-800 text-xs font-bold px-3.5 py-2 rounded-2xl rounded-br-sm flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
                     Precisa de ajuda?
                   </div>
                   <img
                     src={Mascote}
                     alt="Mascote SIGEP"
-                    className="w-63.75 lg:w-68.75 drop-shadow-2xl group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="w-63.75 lg:w-68.75 transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                   />
                 </button>
               </div>
@@ -729,10 +710,8 @@ function Support({ isPrivateView = false }) {
             </div>
 
             {filteredFaqs.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200/90 p-8 text-center space-y-4 shadow-sm">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
-                  <Search className="size-6" />
-                </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
+                <Search className="size-7 mx-auto text-slate-400" strokeWidth={1.5} />
                 <div className="max-w-md mx-auto space-y-1">
                   <h3 className="font-bold text-slate-900">
                     Nenhum artigo encontrado para "{searchQuery}"
@@ -753,7 +732,7 @@ function Support({ isPrivateView = false }) {
                   <button
                     type="button"
                     onClick={() => openChatWithPrompt(searchQuery)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#054060] text-white text-xs font-semibold hover:bg-[#03304a] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-semibold hover:bg-brand-900 transition-colors cursor-pointer"
                   >
                     <IoSparkles className="text-sky-300" />
                     Perguntar ao Assistente
@@ -773,8 +752,8 @@ function Support({ isPrivateView = false }) {
                       key={faq.id}
                       className={`bg-white rounded-2xl border transition-all duration-200 ${
                         isOpen
-                          ? "border-[#4180ab]/40 shadow-md ring-4 ring-[#4180ab]/5"
-                          : "border-slate-200/90 shadow-sm hover:border-slate-300"
+                          ? "border-brand-300"
+                          : "border-slate-200 hover:border-slate-300"
                       }`}
                     >
                       <button
@@ -782,32 +761,30 @@ function Support({ isPrivateView = false }) {
                         onClick={() => setOpenFaq(isOpen ? null : faq.id)}
                         aria-expanded={isOpen}
                         aria-controls={contentId}
-                        className="w-full flex items-start gap-4 text-left p-5 bg-transparent border-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4180ab]/40 cursor-pointer"
+                        className="w-full flex items-start gap-4 text-left p-5 bg-transparent border-0 rounded-2xl cursor-pointer"
                       >
                         <div
-                          className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                            faq.accent
-                          } ${isOpen ? "scale-105" : ""}`}
+                          className="pt-0.5 shrink-0 text-brand-600"
                           aria-hidden="true"
                         >
                           <IconComponent className="size-5" />
                         </div>
 
                         <div className="flex-1 min-w-0">
-                          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                          <span className="block text-xs text-slate-500 mb-0.5">
                             {faq.category}
                           </span>
                           <div className="flex justify-between items-start gap-3">
                             <h3
-                              className={`font-bold text-base leading-snug transition-colors ${
-                                isOpen ? "text-[#054060]" : "text-slate-800"
+                              className={`font-semibold text-base leading-snug transition-colors ${
+                                isOpen ? "text-brand-800" : "text-slate-800"
                               }`}
                             >
                               {faq.q}
                             </h3>
                             <ChevronDown
                               className={`size-5 shrink-0 text-slate-400 mt-0.5 transition-transform duration-300 ${
-                                isOpen ? "rotate-180 text-[#054060]" : ""
+                                isOpen ? "rotate-180 text-brand-800" : ""
                               }`}
                               aria-hidden="true"
                             />
@@ -825,12 +802,12 @@ function Support({ isPrivateView = false }) {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-5 pb-5 sm:pl-[80px] space-y-4">
-                            <p className="text-slate-600 text-sm leading-relaxed">
+                          <div className="px-5 pb-5 sm:pl-14 space-y-4">
+                            <p className="text-slate-700 text-[15px] leading-relaxed">
                               {faq.a}
                             </p>
 
-                            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[13px] text-slate-500">
                               <span>Esta resposta foi útil?</span>
                               {vote ? (
                                 <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
@@ -848,9 +825,9 @@ function Support({ isPrivateView = false }) {
                                       }))
                                     }
                                     aria-label="Marcar como útil"
-                                    className="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                                    className="p-2 rounded-lg hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
                                   >
-                                    <ThumbsUp className="size-3.5" />
+                                    <ThumbsUp className="size-4" />
                                   </button>
                                   <button
                                     type="button"
@@ -861,9 +838,9 @@ function Support({ isPrivateView = false }) {
                                       }))
                                     }
                                     aria-label="Marcar como não útil"
-                                    className="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                                    className="p-2 rounded-lg hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
                                   >
-                                    <ThumbsDown className="size-3.5" />
+                                    <ThumbsDown className="size-4" />
                                   </button>
                                 </div>
                               )}
@@ -880,10 +857,11 @@ function Support({ isPrivateView = false }) {
 
           {/* RODAPÉ DE ESCALONAMENTO / SUPORTE HUMANO */}
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
-                <AlertTriangle className="size-5" aria-hidden="true" />
-              </div>
+            <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row items-start gap-4">
+              <AlertTriangle
+                className="size-5 mt-0.5 text-amber-600 shrink-0"
+                aria-hidden="true"
+              />
               <div className="space-y-1.5">
                 <h3 className="text-base font-bold text-slate-900">
                   Sobre as respostas da Inteligência Artificial
@@ -896,24 +874,24 @@ function Support({ isPrivateView = false }) {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4180ab]">
+                <span className="text-xs text-slate-500">
                   Suporte Técnico Especializado
                 </span>
                 <h3 className="text-base font-bold text-slate-900">
                   Precisa de atendimento humano?
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Para cadastro de credenciais UBS ou falhas na base SINAN.
                 </p>
               </div>
               <a
                 href="mailto:vigilanciafloriano@gmail.com"
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-800 transition-colors group"
+                className="inline-flex items-center justify-between w-full px-4 h-11 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[13px] font-semibold text-slate-800 transition-colors group"
               >
                 <span className="flex items-center gap-2 truncate">
-                  <Mail className="size-4 text-[#4180ab] shrink-0" />
+                  <Mail className="size-4 text-brand-500 shrink-0" />
                   <span className="truncate">vigilanciafloriano@gmail.com</span>
                 </span>
                 <ArrowUpRight className="size-4 text-slate-400 group-hover:text-slate-700 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -928,11 +906,11 @@ function Support({ isPrivateView = false }) {
             type="button"
             onClick={toggleChatbot}
             aria-label="Abrir assistente virtual"
-            className="fixed bottom-5 right-5 md:bottom-7 md:right-7 h-14 px-4 md:px-5 bg-[#054060] hover:bg-[#03304a] text-white rounded-full flex items-center gap-3 cursor-pointer shadow-[0_12px_32px_rgba(5,64,96,0.3)] hover:shadow-[0_16px_36px_rgba(5,64,96,0.4)] hover:-translate-y-0.5 transition-all duration-200 z-40 group focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4180ab]/40"
+            className="fixed bottom-5 right-5 md:bottom-7 md:right-7 h-14 px-4 md:px-5 bg-brand-800 hover:bg-brand-700 text-white rounded-full flex items-center gap-3 cursor-pointer shadow-lg transition-colors z-40"
           >
             <div className="relative flex items-center justify-center">
-              <IoChatbubbles className="text-2xl text-sky-200 group-hover:scale-110 transition-transform" />
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#054060]" />
+              <IoChatbubbles className="text-2xl text-brand-200" />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-brand-800" />
             </div>
             <span className="hidden sm:inline text-sm font-semibold tracking-tight pr-1">
               Tirar dúvida
@@ -946,10 +924,10 @@ function Support({ isPrivateView = false }) {
             role="dialog"
             aria-modal="true"
             aria-label="Assistente virtual SIGEP"
-            className="fixed inset-0 md:inset-auto md:bottom-7 md:right-7 w-full h-[100dvh] md:h-[620px] md:w-[420px] bg-white md:rounded-3xl shadow-[0_24px_60px_rgba(15,23,42,0.22)] border border-slate-200/90 z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom-6 duration-200"
+            className="fixed inset-0 md:inset-auto md:bottom-7 md:right-7 w-full h-[100dvh] md:h-[620px] md:w-[420px] bg-white md:rounded-2xl shadow-2xl md:border border-slate-200 z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom-6 duration-200"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#054060] to-[#1a5b85] px-4 py-3.5 flex justify-between items-center shrink-0">
+            <div className="bg-brand-900 px-4 py-3.5 flex justify-between items-center shrink-0">
               <div className="flex items-center gap-3">
                 <div className="relative shrink-0">
                   <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center ring-2 ring-white/30 shadow-sm overflow-hidden">
@@ -959,18 +937,18 @@ function Support({ isPrivateView = false }) {
                       className="w-full h-full object-cover object-top scale-110"
                     />
                   </div>
-                  <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#054060]" />
+                  <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-800" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="text-white font-bold text-sm leading-none">
                       Assistente SIGEP
                     </h3>
-                    <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-semibold text-sky-100 uppercase tracking-wider">
+                    <span className="px-1.5 py-0.5 rounded bg-white/15 text-[11px] font-semibold text-brand-100">
                       IA
                     </span>
                   </div>
-                  <p className="text-sky-100/85 text-xs mt-1">
+                  <p className="text-brand-200 text-xs mt-1">
                     Online • Responde instantaneamente
                   </p>
                 </div>
@@ -1003,10 +981,10 @@ function Support({ isPrivateView = false }) {
               aria-live="polite"
               aria-atomic="false"
               aria-relevant="additions"
-              className="flex-1 px-4 py-5 flex flex-col gap-4 overflow-y-auto overflow-x-hidden bg-[#F8FAFC] scroll-smooth"
+              className="flex-1 px-4 py-5 flex flex-col gap-4 overflow-y-auto overflow-x-hidden bg-slate-50 scroll-smooth"
             >
               <div className="flex justify-center">
-                <span className="text-[11px] text-slate-400 font-medium bg-white border border-slate-200/70 px-3 py-0.5 rounded-full shadow-2xs">
+                <span className="text-[11px] text-slate-500 font-medium bg-white border border-slate-200/70 px-3 py-0.5 rounded-full">
                   Sessão atual
                 </span>
               </div>
@@ -1019,11 +997,11 @@ function Support({ isPrivateView = false }) {
                 if (isUser) {
                   return (
                     <div key={index} className="flex flex-col items-end w-full">
-                      <div className="bg-[#054060] text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-[82%] shadow-xs break-words whitespace-pre-wrap leading-relaxed">
+                      <div className="bg-brand-800 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-[82%] break-words whitespace-pre-wrap leading-relaxed">
                         {msg.text}
                       </div>
                       {time && (
-                        <span className="text-[10px] text-slate-400 mt-1 px-1 tabular-nums">
+                        <span className="text-[11px] text-slate-500 mt-1 px-1 tabular-nums">
                           {time}
                         </span>
                       )}
@@ -1047,7 +1025,7 @@ function Support({ isPrivateView = false }) {
                         <StructuredContent data={msg.structured} />
                       )}
                       {msg.text && (
-                        <div className="bg-white border border-slate-200/90 text-slate-700 rounded-2xl rounded-tl-sm px-4 py-3 text-sm shadow-2xs break-words">
+                        <div className="bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm px-4 py-3 text-sm break-words">
                           <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
                             components={mdComponents}
@@ -1057,7 +1035,7 @@ function Support({ isPrivateView = false }) {
                         </div>
                       )}
                       {time && (
-                        <span className="text-[10px] text-slate-400 pl-1 tabular-nums">
+                        <span className="text-[11px] text-slate-500 pl-1 tabular-nums">
                           {time}
                         </span>
                       )}
@@ -1069,7 +1047,7 @@ function Support({ isPrivateView = false }) {
               {/* Sugestões iniciais */}
               {messages.length === 1 && !isLoading && (
                 <div className="pt-1 pl-9 flex flex-col items-start gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="text-xs text-slate-500">
                     Sugestões rápidas
                   </span>
                   <div className="flex flex-col gap-1.5 w-full">
@@ -1078,10 +1056,10 @@ function Support({ isPrivateView = false }) {
                         key={i}
                         type="button"
                         onClick={() => handleSendMessage(s)}
-                        className="text-left text-xs bg-white border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-slate-700 hover:border-[#4180ab] hover:bg-sky-50/40 hover:text-[#054060] transition-all cursor-pointer flex items-center justify-between group"
+                        className="text-left text-[13px] bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 hover:border-brand-500 hover:bg-sky-50/40 hover:text-brand-800 transition-all cursor-pointer flex items-center justify-between group"
                       >
                         <span>{s}</span>
-                        <ArrowUpRight className="size-3.5 text-slate-300 group-hover:text-[#4180ab] shrink-0" />
+                        <ArrowUpRight className="size-3.5 text-slate-300 group-hover:text-brand-500 shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -1097,14 +1075,14 @@ function Support({ isPrivateView = false }) {
                     aria-hidden="true"
                     className="w-7 h-7 rounded-full object-cover object-top bg-white border border-slate-200 shrink-0 mt-0.5"
                   />
-                  <div className="bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-2xs flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 bg-[#4180ab] rounded-full animate-bounce" />
+                  <div className="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce" />
                     <span
-                      className="w-1.5 h-1.5 bg-[#4180ab] rounded-full animate-bounce"
+                      className="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce"
                       style={{ animationDelay: "150ms" }}
                     />
                     <span
-                      className="w-1.5 h-1.5 bg-[#4180ab] rounded-full animate-bounce"
+                      className="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce"
                       style={{ animationDelay: "300ms" }}
                     />
                   </div>
@@ -1116,7 +1094,7 @@ function Support({ isPrivateView = false }) {
 
             {/* Composer */}
             <div className="p-3.5 bg-white border-t border-slate-200/80 shrink-0">
-              <div className="relative flex items-end gap-2 bg-slate-50 rounded-2xl border border-slate-200 focus-within:bg-white focus-within:border-[#4180ab] focus-within:ring-4 focus-within:ring-[#4180ab]/10 transition-all p-1.5 pl-3.5">
+              <div className="relative flex items-end gap-2 bg-slate-50 rounded-xl border border-slate-300 focus-within:bg-white focus-within:border-brand-600 focus-within:ring-3 focus-within:ring-brand-600/15 transition-colors p-1.5 pl-3.5">
                 <textarea
                   ref={textareaRef}
                   rows={1}
@@ -1126,7 +1104,7 @@ function Support({ isPrivateView = false }) {
                   onChange={handleInput}
                   onKeyDown={handleKeyDown}
                   aria-label="Mensagem para o assistente"
-                  className="w-full bg-transparent text-slate-800 placeholder:text-slate-400 py-2 pr-1 focus:outline-none text-sm resize-none overflow-y-auto min-h-[40px] max-h-[120px] custom-scrollbar"
+                  className="w-full bg-transparent text-slate-800 placeholder:text-slate-500 py-2 pr-1 outline-none text-[15px] resize-none overflow-y-auto min-h-[40px] max-h-[120px] custom-scrollbar"
                 />
                 <button
                   type="button"
@@ -1135,7 +1113,7 @@ function Support({ isPrivateView = false }) {
                   aria-label={
                     isLoading ? "Enviando mensagem" : "Enviar mensagem"
                   }
-                  className="w-9 h-9 bg-[#054060] text-white rounded-xl hover:bg-[#03304a] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors flex items-center justify-center shrink-0 mb-0.5 cursor-pointer"
+                  className="w-9 h-9 bg-brand-800 text-white rounded-xl hover:bg-brand-900 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors flex items-center justify-center shrink-0 mb-0.5 cursor-pointer"
                 >
                   {isLoading ? (
                     <span
@@ -1152,11 +1130,11 @@ function Support({ isPrivateView = false }) {
                 </button>
               </div>
               <div className="flex items-center justify-between mt-2 px-1">
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[11px] text-slate-500">
                   Enter envia • Shift+Enter quebra linha
                 </span>
                 {inputValue.length > MAX_INPUT_LENGTH * 0.8 && (
-                  <span className="text-[10px] text-amber-600 font-medium tabular-nums">
+                  <span className="text-[11px] text-amber-600 font-medium tabular-nums">
                     {inputValue.length}/{MAX_INPUT_LENGTH}
                   </span>
                 )}

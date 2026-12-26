@@ -17,15 +17,15 @@ export function CardHeader({ icon: Icon, title, subtitle }) {
   return (
     <div className="flex items-start gap-3 mb-5">
       {Icon && (
-        <div className="p-2 rounded-xl bg-[#4180ab]/10 text-[#4180ab]">
+        <div className="pt-1 text-slate-400">
           <Icon className="size-4" strokeWidth={2.2} />
         </div>
       )}
       <div>
-        <h3 className="text-base font-bold text-slate-800 tracking-tight">
+        <h3 className="text-base font-bold text-slate-900">
           {title}
         </h3>
-        <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+        <p className="text-[13px] text-slate-500 mt-0.5">{subtitle}</p>
       </div>
     </div>
   );
