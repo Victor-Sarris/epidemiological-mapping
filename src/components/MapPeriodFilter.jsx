@@ -50,7 +50,7 @@ export default function MapPeriodFilter({
     <div ref={dropdownRef} className={`relative ${className || ""}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border transition-all duration-300 cursor-pointer hover:bg-white hover:shadow-xl active:scale-95 ${
+        className={`group flex items-center gap-1.5 md:gap-2 pl-2.5 md:pl-3 pr-2 py-2 h-11 w-40 md:w-auto bg-white/90 backdrop-blur-md rounded-xl shadow-lg border transition-all duration-300 cursor-pointer hover:bg-white hover:shadow-xl active:scale-95 ${
           isOpen
             ? "ring-2 ring-[#4180ab]/30 border-[#4180ab]/40"
             : "border-slate-200/60"
@@ -63,7 +63,7 @@ export default function MapPeriodFilter({
               : "text-slate-400 group-hover:text-[#4180ab]"
           }`}
         />
-        <span className="text-sm font-semibold text-slate-700 max-w-[110px] sm:max-w-none truncate">
+        <span className="flex-1 text-left text-xs md:text-sm font-semibold text-slate-700 truncate">
           {selectedLabel}
         </span>
         <ChevronDown

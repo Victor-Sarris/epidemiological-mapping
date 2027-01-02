@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   Map,
@@ -7,7 +7,6 @@ import {
   MapMarker,
   MarkerContent,
   MarkerPopup,
-  MarkerTooltip,
   MarkerLabel,
 } from "../components/Map.jsx";
 import { Button } from "@/components/button.jsx";
@@ -16,24 +15,35 @@ import Sidebar from "../components/Sidebar.jsx";
 import SidebarPrivate from "@/components/private/SidebarPrivate.jsx";
 import EndemiasFilter from "../components/EndemiasFilter.jsx";
 import EndemiasFilterPrivate from "../components/private/EndemiasFilterPrivate.jsx";
+import MapPeriodFilter from "../components/MapPeriodFilter.jsx";
 import ButtonTheme from "../components/ButtonTheme.jsx";
 import MapLoader from "../components/MapLoader.jsx";
+import { useFiltrosMapa } from "@/hooks/useFiltrosMapa.js";
+import NotFound from "./NotFound.jsx";
 import {
   Activity,
   Map as MapIcon,
   Star,
   Navigation,
   Clock,
-  ExternalLink,
   Menu,
   Phone,
   Search,
   X,
   ChevronRight,
 } from "lucide-react";
-import "maplibre-gl/dist/maplibre-gl.css";
 
-import defaultImage from "../assets/ubs/defaultImage.png";
+// Um componente por agravo: cada um só busca e conta os próprios casos
+import MapDengue from "./maps/MapDengue.jsx";
+import MapSifi from "./maps/MapSifi.jsx";
+import MapTubercu from "./maps/MapTubercu.jsx";
+import MapChagas from "./maps/MapChagas.jsx";
+import MapHans from "./maps/MapHans.jsx";
+import MapHepa from "./maps/MapHepa.jsx";
+import MapViolencia from "./maps/MapViolencia.jsx";
+import MapLeishmaniose from "./maps/MapLeishmaniose.jsx";
+import MapAids from "./maps/MapAids.jsx";
+
 import postodeSaudeTaboca from "../assets/ubs/PostodeSaúdedaTaboca.jpg";
 import JasminaBucar from "../assets/ubs/jasminabucar.jpg";
 import VianaCarvalho from "../assets/ubs/vianacarvalho.jpg";
@@ -1937,56 +1947,307 @@ const marcadores = [
   },
 ];
 
-function EpidemiologicMap({ isPrivateView = false }) {
-  const mapRef = useRef(null);
-  const [activeStyle, setActiveStyle] = useState("openstreetmap");
-  const [geoData, setGeoData] = useState(bairrosFlorianoGeoJSON);
-  const [loading, setLoading] = useState(() => {
-    const jaViuLoading = sessionStorage.getItem("@SIGEP:jaViuLoading");
-    return jaViuLoading ? false : true;
-  });
+// Para adicionar um mapa novo: crie o componente em ./maps e registre aqui.
+// slug: trecho final da URL (/mapa-epidemiologico/endemias/<slug>)
+// id: o mesmo id usado no EndemiasFilter
+const MAPAS = [
+  {
+    // Mapa geral (rota base): só o território das UBS, sem contagem de casos
+    slug: undefined,
+    id: "gerais",
+    titulo: "Extensão Territórial",
+    subtitulo: "Extensão Territórial por UBS",
+  },
+  {
+    slug: "dengue",
+    id: "dengue",
+    Agravo: MapDengue,
+    titulo: "Dengue",
+    subtitulo: "Casos de Dengue",
+    corLoading: "text-red-500",
+    corCasos: "bg-red-100 text-red-700",
+  },
+  {
+    slug: "sifi",
+    id: "sifilis",
+    Agravo: MapSifi,
+    titulo: "Sífilis",
+    subtitulo: "Casos de Sífilis",
+    corLoading: "text-purple-500",
+    corCasos: "bg-purple-100 text-purple-700",
+  },
+  {
+    slug: "tuberculose",
+    id: "tuberculose",
+    Agravo: MapTubercu,
+    titulo: "Tuberculose",
+    subtitulo: "Casos de Tuberculose",
+    corLoading: "text-emerald-500",
+    corCasos: "bg-emerald-100 text-emerald-700",
+  },
+  {
+    slug: "chagas",
+    id: "chagas",
+    Agravo: MapChagas,
+    titulo: "Chagas",
+    subtitulo: "Casos de Chagas",
+    corLoading: "text-amber-500",
+    corCasos: "bg-amber-100 text-amber-700",
+  },
+  {
+    slug: "hanseniase",
+    id: "hanseniase",
+    Agravo: MapHans,
+    titulo: "Hanseníase",
+    subtitulo: "Casos de Hanseníase",
+    corLoading: "text-violet-500",
+    corCasos: "bg-violet-100 text-violet-700",
+  },
+  {
+    slug: "hepatite",
+    id: "hepatite",
+    Agravo: MapHepa,
+    titulo: "Hepatite",
+    subtitulo: "Casos de Hepatite",
+    corLoading: "text-amber-500",
+    corCasos: "bg-amber-100 text-amber-700",
+  },
+  {
+    slug: "violenciadom",
+    id: "violenciadom",
+    Agravo: MapViolencia,
+    titulo: "Violência Doméstica",
+    subtitulo: "Casos de Violência",
+    corLoading: "text-rose-500",
+    corCasos: "bg-rose-100 text-rose-700",
+    rotuloCasos: "Registros:",
+    somentePrivado: true, // só existe na área do profissional
+  },
+  {
+    slug: "leishmaniose",
+    id: "leish",
+    Agravo: MapLeishmaniose,
+    titulo: "Leishmaniose",
+    subtitulo: "Casos de Leishmaniose",
+    corLoading: "text-teal-500",
+    corCasos: "bg-teal-100 text-teal-700",
+  },
+  {
+    slug: "aids",
+    id: "aidsadulta",
+    Agravo: MapAids,
+    titulo: "AIDS",
+    subtitulo: "Casos de Aids",
+    corLoading: "text-rose-500",
+    corCasos: "bg-rose-100 text-rose-700",
+  },
+];
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+// Pintura das áreas: no mapa geral é fixa, nos agravos destaca quem tem casos
+const PINTURA_TERRITORIO = {
+  fill: { "fill-color": ["get", "color"], "fill-opacity": 0.3 },
+  line: {
+    "line-color": ["get", "color"],
+    "line-width": 2,
+    "line-dasharray": [1, 0],
+  },
+};
+const PINTURA_CASOS = {
+  fill: {
+    "fill-color": ["get", "color"],
+    "fill-opacity": ["case", ["==", ["get", "casos"], 0], 0.15, 0.45],
+  },
+  line: {
+    "line-color": ["get", "color"],
+    "line-width": ["case", ["==", ["get", "casos"], 0], 1, 2],
+    "line-dasharray": [1, 0],
+  },
+};
 
-  const [hoverInfo, setHoverInfo] = useState(null);
+// Código CNES da unidade -> área no GeoJSON
+const AREA_POR_CNES = {
+  2778432: "AREA UBS FLORIANO",
+  2778041: "AREA UBS DIRCEU ARCOVERDE",
+  5459583: "AREA UBS JOSE PARAGUASSU",
+  2778254: "AREA DA UBS PEDRO SIMPLICIO",
+  5943817: "AREA UBS ALFREDO DE CARVALHO",
+  2364654: "AREA DA UBS LUIZ TAVARES",
+  2777916: "AREA UBS CAMILO FILHO",
+  2364670: "AREA UBS NOSSA SENHORA DA GUIA",
+  2364697: "AREA UBS RAIMUNDO FILHO",
+  2778246: "AREA UBS PAULO KALUME",
+  2364689: "AREA UBS JOAO ELIAS OKA",
+  2778335: "AREA UBS VIANA DE CARVALHO",
+  2609630: "AREA UBS PAULO MARTINS",
+  2995395: "AREA DA UBS JASMINA BUCAR",
+  2778157: "AREA UBS HELVIDIO DE HOLANDA BARROS",
+  2364662: "AREA UBS MORRINHOS",
+  2778289: "AREA UBS PROTASIO DE MORAES",
+  2778092: "AREA UBS SANTA CRUZ",
+  2364646: "AREA UBS MORRINHOS", // Vereda Grande II
+  2364611: "AREA UBS PAM",
+  2777843: "AREA UBS RETIRO AMOLAR",
+  2364638: "AREA UBS L3",
+  2778181: "AREA UBS LEONARDO DUDIMA",
+  2669129: "AREA UBS MARGARIDA ALVES",
+  2778319: "AREA UBS THEODORO FERREIRA SOBRAL",
+};
 
-  const [todosPacientes, setTodosPacientes] = useState([]);
+// Trechos do nome da UBS -> área no GeoJSON (a ordem importa: vale o primeiro que bater)
+const AREA_POR_NOME_UBS = [
+  [["DIRCEU", "ARCOVERDE"], "AREA UBS DIRCEU ARCOVERDE"],
+  [["PARAGUASSU"], "AREA UBS JOSE PARAGUASSU"],
+  [["THEODORO", "SOBRAL"], "AREA UBS THEODORO FERREIRA SOBRAL"],
+  [["PEDRO SIMPLICIO"], "AREA DA UBS PEDRO SIMPLICIO"],
+  [["ALFREDO"], "AREA UBS ALFREDO DE CARVALHO"],
+  [["LUIZ TAVARES", "TABOCA"], "AREA DA UBS LUIZ TAVARES"],
+  [["CAMILO"], "AREA UBS CAMILO FILHO"],
+  [["GUIA"], "AREA UBS NOSSA SENHORA DA GUIA"],
+  [["RAIMUNDO FILHO"], "AREA UBS RAIMUNDO FILHO"],
+  [["KALUME"], "AREA UBS PAULO KALUME"],
+  [["OKA", "ELIAS"], "AREA UBS JOAO ELIAS OKA"],
+  [["VIANA"], "AREA UBS VIANA DE CARVALHO"],
+  [["PAULO MARTINS"], "AREA UBS PAULO MARTINS"],
+  [["HELVIDIO", "HOLANDA"], "AREA UBS HELVIDIO DE HOLANDA BARROS"],
+  [["JASMINA", "BUCAR"], "AREA DA UBS JASMINA BUCAR"],
+  [["PAM", "P.A.M"], "AREA UBS PAM"],
+  [["SANTA CRUZ"], "AREA UBS SANTA CRUZ"],
+  [["FLORIANO", "CENTRO"], "AREA UBS FLORIANO"],
+  [["L3"], "AREA UBS L3"],
+  [["LEONARDO", "DUDIMA"], "AREA UBS LEONARDO DUDIMA"],
+  [["MORRINHOS", "VEREDA GRANDE"], "AREA UBS MORRINHOS"],
+  [["MARGARIDA", "ALVES"], "AREA UBS MARGARIDA ALVES"],
+  [["PROTASIO"], "AREA UBS PROTASIO DE MORAES"],
+  [["BENVINDO"], "AREA UBS RAIMUNDO BENVINDO LIMA"],
+  [["RETIRO", "AMOLAR"], "AREA UBS RETIRO AMOLAR"],
+];
 
-  const [zoomAtual, setZoomAtual] = useState(13.5);
-  const endemiaAtual = "gerais";
+// Maiúsculas e sem acento, para comparar nomes
+const normalizar = (str) =>
+  String(str || "")
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-  const handleEndemiaChange = (novaEndemia) => {
-    if (novaEndemia === endemiaAtual) return;
+// O código pode vir como número, texto ou "2778432.0"
+const areaPeloCnes = (codigo) =>
+  AREA_POR_CNES[
+    String(codigo || "")
+      .trim()
+      .replace(/\.0$/, "")
+  ];
 
-    const basePath = isPrivateView
-      ? "/profissional/mapa-epidemiologico"
-      : "/mapa-epidemiologico";
+const areaPeloNome = (nomeUbs) => {
+  const nome = normalizar(nomeUbs);
+  return AREA_POR_NOME_UBS.find(([trechos]) =>
+    trechos.some((trecho) => nome.includes(trecho)),
+  )?.[1];
+};
 
-    if (novaEndemia === "gerais") {
-      navigate(basePath);
-    } else {
-      navigate(`${basePath}/endemias/${novaEndemia}`);
+// Área da UBS do registro: primeiro pelo código, depois pelo nome
+const areaDaUbs = (p) =>
+  areaPeloCnes(p.id_unidade) ||
+  areaPeloNome(p.nm_ubs || p.un_saude || p.id_unidade);
+
+function filtrarPorPeriodo(pacientes, { filtroTipo, dataInicio, dataFim }) {
+  if (filtroTipo === "todos") return pacientes;
+  if (filtroTipo === "personalizado" && (!dataInicio || !dataFim))
+    return pacientes;
+
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  let inicio = new Date();
+  let fim = hoje;
+
+  switch (filtroTipo) {
+    case "ultimoMes":
+      inicio.setMonth(hoje.getMonth() - 1);
+      break;
+    case "ultimos3Meses":
+      inicio.setMonth(hoje.getMonth() - 3);
+      break;
+    case "ultimos6Meses":
+      inicio.setMonth(hoje.getMonth() - 6);
+      break;
+    case "esteAno":
+      inicio = new Date(anoAtual, 0, 1);
+      break;
+    case "anoPassado":
+      inicio = new Date(anoAtual - 1, 0, 1);
+      fim = new Date(anoAtual - 1, 11, 31, 23, 59, 59);
+      break;
+    case "personalizado":
+      inicio = new Date(dataInicio + "T00:00:00");
+      fim = new Date(dataFim + "T23:59:59");
+      break;
+  }
+
+  return pacientes.filter((p) => {
+    const dt = p.data_notificacao || p.dt_notific;
+    if (dt) {
+      // Separa YYYY-MM-DD na mão para não sofrer com fuso horário
+      const [ano, mes, dia] = dt.split("T")[0].split("-").map(Number);
+      const data = new Date(ano, mes - 1, dia);
+      if (!isNaN(data)) return data >= inicio && data <= fim;
     }
-  };
 
-  const [showMobileHint, setShowMobileHint] = useState(false);
+    // Fallback para registros que só têm o ano
+    const ano = Number(p.ano_notific || p["ANO NOTIFIC"] || p.ano);
+    if (!ano) return false;
+    if (filtroTipo === "anoPassado") return ano === anoAtual - 1;
+    if (filtroTipo === "personalizado") {
+      return (
+        ano >= new Date(dataInicio).getFullYear() &&
+        ano <= new Date(dataFim).getFullYear()
+      );
+    }
+    return ano === anoAtual;
+  });
+}
+
+// O mapa em si: busca de UBS, áreas, marcadores e tooltip.
+// Sem `casosPorArea` é o mapa geral (só território).
+function MapaUbs({
+  activeStyle,
+  casosPorArea,
+  corCasos,
+  rotuloCasos = "Casos registrados:",
+}) {
+  const mapRef = useRef(null);
+  const [hoverInfo, setHoverInfo] = useState(null);
+  const [zoomAtual, setZoomAtual] = useState(13.5);
+  const [showMobileHint, setShowMobileHint] = useState(
+    () => !casosPorArea && window.innerWidth < 768,
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const searchContainerRef = useRef(null);
 
-  const normalizeStr = (str) =>
-    (str || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+  const is3D = activeStyle === "openstreetmap3d";
+  const pintura = casosPorArea ? PINTURA_CASOS : PINTURA_TERRITORIO;
+
+  const geoData = useMemo(
+    () => ({
+      ...bairrosFlorianoGeoJSON,
+      features: bairrosFlorianoGeoJSON.features.map((feature) => ({
+        ...feature,
+        properties: {
+          ...feature.properties,
+          color:
+            feature.properties.fill || feature.properties.color || "#808080",
+          casos: casosPorArea?.[normalizar(feature.properties.name)] || 0,
+        },
+      })),
+    }),
+    [casosPorArea],
+  );
 
   const filteredUbs = useMemo(() => {
     if (!searchQuery.trim()) return [];
-    const q = normalizeStr(searchQuery.trim());
+    const q = normalizar(searchQuery.trim());
     return marcadores.filter(
-      (m) =>
-        normalizeStr(m.name).includes(q) || normalizeStr(m.label).includes(q),
+      (m) => normalizar(m.name).includes(q) || normalizar(m.label).includes(q),
     );
   }, [searchQuery]);
 
@@ -2042,18 +2303,12 @@ function EpidemiologicMap({ isPrivateView = false }) {
     document.addEventListener("mousedown", onClickOutside);
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
-  useEffect(() => {
-    if (window.innerWidth < 768) {
-      setShowMobileHint(true);
-      const timer = setTimeout(() => {
-        setShowMobileHint(false);
-      }, 8000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
-  const is3D = activeStyle === "openstreetmap3d";
-  const navigate = useNavigate();
+  useEffect(() => {
+    if (!showMobileHint) return;
+    const timer = setTimeout(() => setShowMobileHint(false), 8000);
+    return () => clearTimeout(timer);
+  }, [showMobileHint]);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -2061,177 +2316,331 @@ function EpidemiologicMap({ isPrivateView = false }) {
     }
   }, [is3D]);
 
+  return (
+    <div className="relative w-full h-full">
+      <div
+        ref={searchContainerRef}
+        className={`absolute top-16 left-3 ${casosPorArea ? "right-45" : "right-3"} md:top-7 md:right-auto md:left-1/2 md:-translate-x-1/2 md:w-80 z-20`}
+      >
+        <div className="relative">
+          <div className="flex items-center gap-2 bg-white rounded-xl shadow-lg border border-slate-200 px-3 py-2 h-11 md:h-auto focus-within:ring-2 focus-within:ring-blue-400/40 transition">
+            <Search className="size-4 text-slate-400 shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setShowSearchResults(true);
+              }}
+              onFocus={() => setShowSearchResults(true)}
+              onKeyDown={handleSearchKeyDown}
+              placeholder="Buscar UBS..."
+              className="flex-1 bg-transparent outline-none text-base md:text-sm text-slate-800 placeholder:text-sm placeholder:text-slate-400 text-ellipsis min-w-0"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setShowSearchResults(false);
+                }}
+                className="p-1 rounded-full hover:bg-slate-100 transition-colors shrink-0"
+                aria-label="Limpar busca"
+              >
+                <X className="size-3.5 text-slate-500" />
+              </button>
+            )}
+          </div>
+
+          {showSearchResults && searchQuery.trim() && (
+            <div className="mt-1.5 w-[calc(100vw-2.625rem)] md:w-auto bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150">
+              {filteredUbs.length > 0 ? (
+                <ul className="py-1">
+                  {filteredUbs.map((place, idx) => (
+                    <li key={place.id}>
+                      <button
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        onClick={() => handleSelectUbs(place)}
+                        className={`w-full flex items-center gap-3 px-3 py-2 text-left transition-colors ${
+                          idx === selectedIndex
+                            ? "bg-blue-50"
+                            : "hover:bg-slate-50"
+                        }`}
+                      >
+                        <div
+                          className="size-7 rounded-full flex items-center justify-center shrink-0 border-2 border-white shadow-sm"
+                          style={{ backgroundColor: place.color }}
+                        >
+                          <span className="text-white text-[10px] font-bold">
+                            U
+                          </span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-slate-800 truncate">
+                            {place.name}
+                          </p>
+                          <p className="text-[11px] text-slate-500 truncate">
+                            {place.hours}
+                          </p>
+                        </div>
+                        <ChevronRight className="size-4 text-slate-400 shrink-0" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="px-4 py-6 text-center text-sm text-slate-500">
+                  Nenhuma UBS encontrada para{" "}
+                  <span className="font-semibold text-slate-700">
+                    "{searchQuery}"
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      {showMobileHint && (
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-50 md:hidden w-[85%] max-w-[320px] pointer-events-none animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="bg-slate-800/90 backdrop-blur-md text-white text-center px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center gap-3 border border-slate-700">
+            <span className="relative flex h-3 w-3 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+            </span>
+            <p className="text-sm font-medium leading-tight text-left">
+              Toque na área para revelar mais informações sobre a mesma.
+            </p>
+          </div>
+        </div>
+      )}
+      <Map
+        ref={mapRef}
+        center={[-43.0225, -6.7672]}
+        zoom={13.5}
+        onViewportChange={(viewport) => setZoomAtual(viewport.zoom)}
+        mapStyle={MAP_STYLES[activeStyle]}
+        styles={{
+          light: MAP_STYLES[activeStyle] || MAP_STYLES.light,
+          dark: MAP_STYLES[activeStyle] || MAP_STYLES.dark,
+        }}
+      >
+        <MapGeoJSON
+          data={geoData}
+          fillPaint={pintura.fill}
+          linePaint={pintura.line}
+          interactive={true}
+          onHover={(e) => {
+            if (e && e.feature) {
+              setHoverInfo({
+                x: e.originalEvent.point.x,
+                y: e.originalEvent.point.y,
+                nome: e.feature.properties.name,
+                casos: e.feature.properties.casos || 0,
+              });
+            } else {
+              setHoverInfo(null);
+            }
+          }}
+        />
+        {marcadores.map((place) => (
+          <MapMarker key={place.id} longitude={place.lng} latitude={place.lat}>
+            <MarkerContent>
+              <div className="relative group cursor-pointer flex flex-col items-center justify-center">
+                <div
+                  className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-40 group-hover:scale-200 transition-all duration-500 ease-out pointer-events-none"
+                  style={{ backgroundColor: place.color }}
+                />
+
+                <div
+                  className="size-7 rounded-full border-[3px] border-white shadow-md flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:shadow-xl z-10"
+                  style={{ backgroundColor: place.color }}
+                >
+                  <p className="text-white font-bold text-[10px]">U</p>
+                </div>
+              </div>
+
+              {zoomAtual >= 15 && (
+                <MarkerLabel
+                  position="bottom"
+                  className=" rounded-2xl flex bg-white/35 p-1 gap-1.5 "
+                >
+                  {place.label}
+                </MarkerLabel>
+              )}
+            </MarkerContent>
+            <MarkerPopup className="w-75 p-0 overflow-hidden rounded-xl border border-slate-200 shadow-xl bg-white">
+              <div className="relative h-36 w-full overflow-hidden group">
+                <img
+                  src={place.image}
+                  alt={place.name}
+                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
+
+                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
+                  {place.category}
+                </span>
+              </div>
+
+              <div className="p-4 space-y-3">
+                <div>
+                  <h3 className="text-base font-bold leading-tight text-slate-800">
+                    {place.name}
+                  </h3>
+                  {place.rating && (
+                    <div className="flex items-center gap-1 mt-1.5 text-xs text-slate-500">
+                      <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                      <span className="font-medium text-slate-700">
+                        {place.rating}.0
+                      </span>
+                      <span>({place.reviews} avaliações)</span>
+                    </div>
+                  )}
+                  {place.phone && (
+                    <div className="flex items-center gap-1 mt-1.5 text-xs text-slate-500">
+                      <Phone className="size-3.5 fill-green-400 text-green-400" />
+                      <span className="font-medium text-slate-700">
+                        {place.phone}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                  <Clock className="size-4 text-blue-500" />
+                  <span className="font-medium">{place.hours}</span>
+                </div>
+
+                <div className="pt-1">
+                  <Button
+                    size="sm"
+                    className="w-full flex gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200"
+                    onClick={() => {
+                      const url = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+                      window.open(url, "_blank");
+                    }}
+                  >
+                    <Navigation className="size-4" />
+                    Traçar Rota
+                  </Button>
+                </div>
+              </div>
+            </MarkerPopup>
+          </MapMarker>
+        ))}
+      </Map>
+      {hoverInfo && (
+        <div
+          className="absolute z-50 bg-white backdrop-blur-md text-white px-4 py-2.5 rounded-xl shadow-2xl pointer-events-none border border-slate-700/30 flex flex-col gap-1 min-w-35"
+          style={{
+            left: `${hoverInfo.x + 15}px`,
+            top: `${hoverInfo.y + 15}px`,
+          }}
+        >
+          <h4 className="font-bold text-slate-800 text-sm">{hoverInfo.nome}</h4>
+          {casosPorArea && (
+            <div className="flex items-center gap-2 mt-1">
+              <span className="text-slate-600 text-xs font-medium">
+                {rotuloCasos}
+              </span>
+              <span
+                className={`${corCasos} px-2 py-0.5 rounded-full text-xs font-bold`}
+              >
+                {hoverInfo.casos}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Junta o mapa com o agravo escolhido, o filtro de período e o botão de estilo.
+// É montado com key={id}: ao trocar de agravo, tudo recomeça do zero.
+function ConteudoMapa({ mapa }) {
+  const { Agravo, corLoading, corCasos, rotuloCasos } = mapa;
+  const [activeStyle, setActiveStyle] = useState("openstreetmap");
+  const filtros = useFiltrosMapa();
+
+  // Animação de abertura: só no mapa geral e uma vez por sessão
+  const [abertura, setAbertura] = useState(
+    () => !Agravo && !sessionStorage.getItem("@SIGEP:jaViuLoading"),
+  );
+  useEffect(() => {
+    if (!abertura) return;
+    const timer = setTimeout(() => {
+      sessionStorage.setItem("@SIGEP:jaViuLoading", "true");
+      setAbertura(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [abertura]);
+
   const toggleTheme = () => {
     setActiveStyle((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  useEffect(() => {
-    const apiUrl = import.meta.env.VITE_API_URL;
-    const jaViuLoading = sessionStorage.getItem("@SIGEP:jaViuLoading");
+  return (
+    <>
+      {Agravo ? (
+        <Agravo
+          filtrarPorPeriodo={(pacientes) =>
+            filtrarPorPeriodo(pacientes, filtros)
+          }
+          areaDaUbs={areaDaUbs}
+          areaPeloCnes={areaPeloCnes}
+        >
+          {({ loading, casosPorArea }) =>
+            loading ? (
+              <div className="flex h-full items-center justify-center">
+                <Activity className={`size-8 ${corLoading} animate-spin`} />
+              </div>
+            ) : (
+              <MapaUbs
+                activeStyle={activeStyle}
+                casosPorArea={casosPorArea}
+                corCasos={corCasos}
+                rotuloCasos={rotuloCasos}
+              />
+            )
+          }
+        </Agravo>
+      ) : abertura ? (
+        <MapLoader />
+      ) : (
+        <MapaUbs activeStyle={activeStyle} />
+      )}
 
-    // Função para buscar os dados
-    const buscarDados = fetch(`${apiUrl}/api/dengue/`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Erro na requisição da API do Mapa");
-        return res.json();
-      })
-      .catch((err) => {
-        console.error("Erro ao buscar mapa:", err);
-        return [];
-      });
+      {Agravo && (
+        <div className="absolute top-16 right-3 md:top-20 md:right-4 z-20 flex items-center gap-2">
+          <MapPeriodFilter {...filtros} />
+        </div>
+      )}
 
-    if (jaViuLoading) {
-      // Se já viu, busca os dados rapidamente sem o atraso artificial
-      buscarDados.then((dados) => {
-        setTodosPacientes(dados);
-      });
-    } else {
-      // Se for a primeira vez na sessão, aplica o tempo mínimo e mostra o loader
-      const tempoMinimoDeLoading = new Promise(
-        (resolve) => setTimeout(resolve, 2000), // 5 segundos para garantir a animação
-      );
+      <ButtonTheme
+        activeStyle={activeStyle}
+        setActiveStyle={setActiveStyle}
+        toggleTheme={toggleTheme}
+      />
+    </>
+  );
+}
 
-      Promise.all([buscarDados, tempoMinimoDeLoading]).then(([dados]) => {
-        setTodosPacientes(dados);
-        setLoading(false);
+function EpidemiologicMap({ isPrivateView = false }) {
+  const { endemia } = useParams();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-        // Salva na sessão que o usuário já viu o loading
-        sessionStorage.setItem("@SIGEP:jaViuLoading", "true");
-      });
-    }
-  }, []);
+  const mapaAtual = MAPAS.find((m) => m.slug === endemia);
 
-  const extrairBairro = (endereco) => {
-    if (!endereco) return "";
-    const partes = endereco.split(",");
+  if (!mapaAtual || (mapaAtual.somentePrivado && !isPrivateView)) {
+    return <NotFound />;
+  }
 
-    let bairroStr = partes[partes.length - 1].trim();
-
-    if (/^[0-9-]+$/.test(bairroStr) && partes.length >= 2) {
-      bairroStr = partes[partes.length - 2].trim();
-    } else if (/^[0-9-]+$/.test(bairroStr)) {
-      return "";
-    }
-
-    return bairroStr
-      .toUpperCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  };
-
-  useEffect(() => {
-    if (todosPacientes.length === 0) return;
-
-    const pacientesFiltrados = todosPacientes.filter((p) => {
-      const agravo = p.id_agravo ? p.id_agravo.toUpperCase() : "";
-
-      if (endemiaAtual === "dengue")
-        return agravo.includes("A90") || agravo === "";
-      if (endemiaAtual === "sifilis")
-        return (
-          agravo.includes("A51") ||
-          agravo.includes("A52") ||
-          agravo.includes("A53")
-        );
-      if (endemiaAtual === "tuberculose")
-        return agravo.includes("A15") || agravo.includes("A16");
-      if (endemiaAtual === "gerais") return true;
-
-      return true;
-    });
-
-    const bairroParaAreaUbs = {
-      CENTRO: "AREA UBS FLORIANO",
-      SAMBAIBA: "AREA UBS DIRCEU ARCOVERDE",
-      "SAMBAIBA VELHA": "AREA UBS DIRCEU ARCOVERDE",
-      MANGUINHA: "AREA UBS JOSE PARAGUASSU",
-      "ALTO DA CRUZ": "AREA UBS THEODORO FERREIRA SOBRAL",
-      "CAMPO VELHO": "AREA DA UBS PEDRO SIMPLICIO",
-      "REDE NOVA": "AREA UBS ALFREDO DE CARVALHO",
-      TABOCA: "AREA DA UBS LUIZ TAVARES",
-      "IRAPUA I": "AREA UBS CAMILO FILHO",
-      "IRAPUA II": "AREA UBS CAMILO FILHO",
-      "NOSSA SENHORA DA GUIA": "AREA UBS NOSSA SENHORA DA GUIA",
-      TIBERAO: "AREA UBS RAIMUNDO FILHO",
-
-      "BOM LUGAR": "AREA UBS PAULO KALUME",
-      "BOSQUE SANTA TEREZINHA": "AREA UBS JOAO ELIAS OKA",
-      "CAIXA D AGUA": "AREA UBS THEODORO FERREIRA SOBRAL",
-      CAJUEIRO: "AREA UBS JOAO ELIAS OKA",
-      "ALTO DA GUIA": "AREA UBS NOSSA SENHORA DA GUIA",
-      CURADOR: "AREA UBS THEODORO FERREIRA SOBRAL",
-      IBIAPABA: "AREA UBS VIANA DE CARVALHO",
-      "PAU FERRADO": "AREA UBS PAULO MARTINS",
-      "SAO BORJA": "AREA DA UBS PEDRO SIMPLICIO",
-      "PLANALTO SAMBAIBA": "AREA UBS DIRCEU ARCOVERDE",
-      CATUMBI: "AREA UBS RAIMUNDO FILHO",
-      "SAO CRISTOVAO": "AREA UBS FLORIANO",
-      TAMBORIL: "AREA UBS ALFREDO DE CARVALHO",
-      "CONJUNTO  PARAISO": "AREA DA UBS JASMINA BUCAR",
-      CANCELA: "AREA UBS PAULO KALUME",
-      CANOAS: "AREA UBS JOSE PARAGUASSU",
-      "PLANALTO BELA VISTA": "AREA DA UBS PEDRO SIMPLICIO",
-
-      MELADAO: "AREA DA UBS PEDRO SIMPLICIO",
-      VIAZUL: "AREA UBS RAIMUNDO FILHO",
-      "PEDRO SIMPLICIO": "AREA DA UBS PEDRO SIMPLICIO",
-
-      64800280: "AREA UBS HELVIDIO DE HOLANDA BARROS",
-      64800850: "AREA UBS DIRCEU ARCOVERDE",
-      64800000: "AREA UBS FLORIANO",
-    };
-
-    const contagemPorArea = {};
-
-    pacientesFiltrados.forEach((paciente) => {
-      if (paciente.endereco) {
-        const bairroNormalizado = extrairBairro(paciente.endereco);
-
-        const nomeAreaMapa = bairroParaAreaUbs[bairroNormalizado];
-
-        if (nomeAreaMapa) {
-          contagemPorArea[nomeAreaMapa] =
-            (contagemPorArea[nomeAreaMapa] || 0) + 1;
-        } else {
-          // Descomente a linha abaixo para ver no console (F12) quais bairros faltam no dicionário
-          // console.warn("Bairro sem UBS mapeada no dicionário:", bairroNormalizado);
-        }
-      }
-    });
-
-    const updatedFeatures = bairrosFlorianoGeoJSON.features.map((feature) => {
-      const corOriginal =
-        feature.properties.fill || feature.properties.color || "#808080";
-      const nomeOriginal = feature.properties.name || "";
-
-      let numeroCasos = 0;
-
-      if (nomeOriginal) {
-        const nomeAreaGeoJSON = nomeOriginal
-          .toUpperCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-
-        numeroCasos = contagemPorArea[nomeAreaGeoJSON] || 0;
-      }
-
-      return {
-        ...feature,
-        properties: {
-          ...feature.properties,
-          color: corOriginal,
-          casos: numeroCasos,
-        },
-      };
-    });
-
-    setGeoData({ ...bairrosFlorianoGeoJSON, features: updatedFeatures });
-  }, [endemiaAtual, todosPacientes, activeStyle]);
+  const { id, titulo, subtitulo } = mapaAtual;
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-linear-to-r from-[#ffffff] via-[#d8e4ed] to-[#c8dbe8]">
       <Helmet>
-        <title>Mapa Epidemiológico - Extensão Territórial</title>
+        <title>{`Mapa Epidemiológico - ${titulo}`}</title>
       </Helmet>
       {isPrivateView ? (
         <SidebarPrivate
@@ -2262,7 +2671,7 @@ function EpidemiologicMap({ isPrivateView = false }) {
                   Mapa Epidemiológico
                 </h2>
                 <p className="text-xs text-blue-200/80 font-medium">
-                  Extensão Territórial por UBS
+                  {subtitulo}
                 </p>
               </div>
             </div>
@@ -2272,266 +2681,12 @@ function EpidemiologicMap({ isPrivateView = false }) {
         <main className="flex-1 p-2 md:p-6 relative flex flex-col">
           <div className="relative w-full h-full rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-200 flex-1">
             {isPrivateView ? (
-              <EndemiasFilterPrivate
-                selected={endemiaAtual}
-                onChange={handleEndemiaChange}
-              />
+              <EndemiasFilterPrivate selected={id} />
             ) : (
-              <EndemiasFilter
-                selected={endemiaAtual}
-                onChange={handleEndemiaChange}
-              />
+              <EndemiasFilter selected={id} />
             )}
 
-            {loading ? (
-              <MapLoader />
-            ) : (
-              <div className="relative w-full h-full">
-                <div
-                  ref={searchContainerRef}
-                  className="absolute top-20 left-4 w-[44%] md:top-7 md:left-1/2 md:-translate-x-1/2 md:w-80 z-20"
-                >
-                  <div className="relative">
-                    <div className="flex items-center gap-2 bg-white rounded-xl shadow-lg border border-slate-200 px-3 py-2 focus-within:ring-2 focus-within:ring-blue-400/40 transition">
-                      <Search className="size-4 text-slate-400 shrink-0" />
-                      <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => {
-                          setSearchQuery(e.target.value);
-                          setShowSearchResults(true);
-                        }}
-                        onFocus={() => setShowSearchResults(true)}
-                        onKeyDown={handleSearchKeyDown}
-                        placeholder="Buscar UBS..."
-                        className="flex-1 bg-transparent outline-none text-sm text-slate-800 placeholder:text-slate-400 min-w-0"
-                      />
-                      {searchQuery && (
-                        <button
-                          onClick={() => {
-                            setSearchQuery("");
-                            setShowSearchResults(false);
-                          }}
-                          className="p-1 rounded-full hover:bg-slate-100 transition-colors shrink-0"
-                          aria-label="Limpar busca"
-                        >
-                          <X className="size-3.5 text-slate-500" />
-                        </button>
-                      )}
-                    </div>
-
-                    {showSearchResults && searchQuery.trim() && (
-                      <div className="mt-1.5 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150">
-                        {filteredUbs.length > 0 ? (
-                          <ul className="py-1">
-                            {filteredUbs.map((place, idx) => (
-                              <li key={place.id}>
-                                <button
-                                  onMouseEnter={() => setSelectedIndex(idx)}
-                                  onClick={() => handleSelectUbs(place)}
-                                  className={`w-full flex items-center gap-3 px-3 py-2 text-left transition-colors ${
-                                    idx === selectedIndex
-                                      ? "bg-blue-50"
-                                      : "hover:bg-slate-50"
-                                  }`}
-                                >
-                                  <div
-                                    className="size-7 rounded-full flex items-center justify-center shrink-0 border-2 border-white shadow-sm"
-                                    style={{ backgroundColor: place.color }}
-                                  >
-                                    <span className="text-white text-[10px] font-bold">
-                                      U
-                                    </span>
-                                  </div>
-                                  <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-medium text-slate-800 truncate">
-                                      {place.name}
-                                    </p>
-                                    <p className="text-[11px] text-slate-500 truncate">
-                                      {place.hours}
-                                    </p>
-                                  </div>
-                                  <ChevronRight className="size-4 text-slate-400 shrink-0" />
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <div className="px-4 py-6 text-center text-sm text-slate-500">
-                            Nenhuma UBS encontrada para{" "}
-                            <span className="font-semibold text-slate-700">
-                              "{searchQuery}"
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                {showMobileHint && (
-                  <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-50 md:hidden w-[85%] max-w-[320px] pointer-events-none animate-in fade-in slide-in-from-bottom-4 duration-700">
-                    <div className="bg-slate-800/90 backdrop-blur-md text-white text-center px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center gap-3 border border-slate-700">
-                      <span className="relative flex h-3 w-3 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
-                      </span>
-                      <p className="text-sm font-medium leading-tight text-left">
-                        Toque na área para revelar mais informações sobre a
-                        mesma.
-                      </p>
-                    </div>
-                  </div>
-                )}
-                <Map
-                  ref={mapRef}
-                  center={[-43.0225, -6.7672]}
-                  zoom={13.5}
-                  onViewportChange={(viewport) => setZoomAtual(viewport.zoom)}
-                  mapStyle={MAP_STYLES[activeStyle]}
-                  styles={{
-                    light: MAP_STYLES[activeStyle] || MAP_STYLES.light,
-                    dark: MAP_STYLES[activeStyle] || MAP_STYLES.dark,
-                  }}
-                >
-                  <MapGeoJSON
-                    data={geoData}
-                    fillPaint={{
-                      "fill-color": ["get", "color"],
-                      "fill-opacity": 0.3,
-                    }}
-                    linePaint={{
-                      "line-color": ["get", "color"],
-                      "line-width": 2,
-                      "line-dasharray": [1, 0],
-                    }}
-                    interactive={true}
-                    onHover={(e) => {
-                      if (e && e.feature) {
-                        setHoverInfo({
-                          x: e.originalEvent.point.x,
-                          y: e.originalEvent.point.y,
-                          nome: e.feature.properties.name,
-                          casos: e.feature.properties.casos || 0,
-                        });
-                      } else {
-                        setHoverInfo(null);
-                      }
-                    }}
-                  />
-                  {marcadores.map((place) => (
-                    <MapMarker
-                      key={place.id}
-                      longitude={place.lng}
-                      latitude={place.lat}
-                    >
-                      <MarkerContent>
-                        <div className="relative group cursor-pointer flex flex-col items-center justify-center">
-                          <div
-                            className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-40 group-hover:scale-200 transition-all duration-500 ease-out pointer-events-none"
-                            style={{ backgroundColor: place.color }}
-                          />
-
-                          <div
-                            className="size-7 rounded-full border-[3px] border-white shadow-md flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:shadow-xl z-10"
-                            style={{ backgroundColor: place.color }}
-                          >
-                            <p className="text-white font-bold text-[10px]">
-                              U
-                            </p>
-                          </div>
-                        </div>
-
-                        {zoomAtual >= 15 && (
-                          <MarkerLabel
-                            position="bottom"
-                            className=" rounded-2xl flex bg-white/35 p-1 gap-1.5 "
-                          >
-                            {place.label}
-                          </MarkerLabel>
-                        )}
-                      </MarkerContent>
-                      <MarkerPopup className="w-75 p-0 overflow-hidden rounded-xl border border-slate-200 shadow-xl bg-white">
-                        <div className="relative h-36 w-full overflow-hidden group">
-                          <img
-                            src={place.image}
-                            alt={place.name}
-                            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
-
-                          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
-                            {place.category}
-                          </span>
-                        </div>
-
-                        <div className="p-4 space-y-3">
-                          <div>
-                            <h3 className="text-base font-bold leading-tight text-slate-800">
-                              {place.name}
-                            </h3>
-                            {place.rating && (
-                              <div className="flex items-center gap-1 mt-1.5 text-xs text-slate-500">
-                                <Star className="size-3.5 fill-amber-400 text-amber-400" />
-                                <span className="font-medium text-slate-700">
-                                  {place.rating}.0
-                                </span>
-                                <span>({place.reviews} avaliações)</span>
-                              </div>
-                            )}
-                            {place.rating && (
-                              <div className="flex items-center gap-1 mt-1.5 text-xs text-slate-500">
-                                <Phone className="size-3.5 fill-green-400 text-green-400" />
-                                <span className="font-medium text-slate-700">
-                                  {place.phone}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex items-center gap-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">
-                            <Clock className="size-4 text-blue-500" />
-                            <span className="font-medium">{place.hours}</span>
-                          </div>
-
-                          <div className="pt-1">
-                            <Button
-                              size="sm"
-                              className="w-full flex gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200"
-                              onClick={() => {
-                                const url = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
-                                window.open(url, "_blank");
-                              }}
-                            >
-                              <Navigation className="size-4" />
-                              Traçar Rota
-                            </Button>
-                          </div>
-                        </div>
-                      </MarkerPopup>
-                    </MapMarker>
-                  ))}
-                </Map>
-                {hoverInfo && (
-                  <div
-                    className="absolute z-50 bg-white backdrop-blur-md text-white px-4 py-2.5 rounded-xl shadow-2xl pointer-events-none border border-slate-700/30 flex flex-col gap-1 min-w-35"
-                    style={{
-                      left: `${hoverInfo.x + 15}px`,
-                      top: `${hoverInfo.y + 15}px`,
-                    }}
-                  >
-                    <h4 className="font-bold text-slate-800 text-sm">
-                      {hoverInfo.nome}
-                    </h4>
-                  </div>
-                )}
-              </div>
-            )}
-
-            <ButtonTheme
-              activeStyle={activeStyle}
-              setActiveStyle={setActiveStyle}
-              toggleTheme={toggleTheme}
-            />
+            <ConteudoMapa key={id} mapa={mapaAtual} />
           </div>
         </main>
       </div>
