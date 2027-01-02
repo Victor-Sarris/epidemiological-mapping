@@ -173,7 +173,7 @@ export default function EndemiasFilter({
   return (
     <div
       ref={dropdownRef}
-      className={`absolute top-4 left-4 md:top-6 md:left-6 z-20 ${className || ""}`}
+      className={`absolute top-3 left-3 md:top-6 md:left-6 z-25 md:z-20 ${className || ""}`}
     >
       {/* Botão Principal */}
       <button
@@ -181,7 +181,7 @@ export default function EndemiasFilter({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-label="Selecionar agravo"
-        className={`group flex items-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-2 rounded-xl sm:rounded-2xl shadow-lg border transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-95 ${
+        className={`group flex items-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-2 h-11 sm:h-auto rounded-xl sm:rounded-2xl shadow-lg border transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-95 ${
           isOpen
             ? "border-[#4180ab]/50 ring-2 ring-[#4180ab]/20"
             : "border-slate-200/70 hover:border-slate-300"
@@ -197,7 +197,7 @@ export default function EndemiasFilter({
           <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider leading-none hidden sm:block">
             Agravo
           </span>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap truncate max-w-[100px] sm:max-w-none">
+          <span className="text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap truncate max-w-[140px] sm:max-w-none">
             {selectedItem.name}
           </span>
         </div>

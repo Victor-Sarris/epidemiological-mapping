@@ -46,7 +46,7 @@ export default function ButtonTheme({
 
   return (
     <div
-      className={`absolute top-4 md:top-6 right-4 z-20 flex items-center gap-2 ${className || ""}`}
+      className={`absolute top-3 right-3 md:top-6 md:right-4 z-20 flex items-center gap-2 ${className || ""}`}
     >
       {/* Dropdown de Estilo de Mapa */}
       <div ref={dropdownRef} className="relative">
@@ -54,7 +54,8 @@ export default function ButtonTheme({
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          className={`group flex items-center gap-2 pl-3 pr-2 py-2 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-slate-200/60 hover:bg-white hover:shadow-xl active:scale-95 transition-all duration-300 cursor-pointer ${
+          aria-label={`Estilo do mapa: ${currentStyle.label}`}
+          className={`group flex items-center justify-center gap-2 w-11 sm:w-auto sm:pl-3 sm:pr-2 py-2 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-slate-200/60 hover:bg-white hover:shadow-xl active:scale-95 transition-all duration-300 cursor-pointer ${
             isOpen ? "ring-2 ring-[#4180ab]/30 border-[#4180ab]/40" : ""
           }`}
         >
@@ -65,11 +66,11 @@ export default function ButtonTheme({
                 : "text-slate-400 group-hover:text-[#4180ab]"
             }`}
           />
-          <span className="text-sm font-semibold text-slate-700 max-w-[110px] sm:max-w-none truncate">
+          <span className="text-sm font-semibold text-slate-700 hidden sm:block">
             {currentStyle.label}
           </span>
           <ChevronDown
-            className={`size-4 text-slate-400 shrink-0 transition-transform duration-300 ${
+            className={`hidden sm:block size-4 text-slate-400 shrink-0 transition-transform duration-300 ${
               isOpen ? "rotate-180" : ""
             }`}
           />
